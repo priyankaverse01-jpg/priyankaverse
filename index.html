@@ -196,7 +196,7 @@
 
     /* AUTOMATION */
     #automation { background: var(--cream-2); }
-    .auto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 52px; }
+    .auto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
     .auto-card { background: var(--white); border: 1px solid var(--cream-3); border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
     .auto-card:hover { box-shadow: 0 8px 28px var(--shadow-md); transform: translateY(-3px); }
     .live-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 100px; background: #eaf5ee; border: 1px solid #a8d5b5; font-size: 0.8rem; font-weight: 700; color: #1a6b35; margin-bottom: 16px; }
@@ -290,6 +290,7 @@
     .beyond-quote { margin-top: 16px; padding: 36px 48px; background: rgba(255,255,255,0.05); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
     .beyond-quote p { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--white); line-height: 1.65; }
     @media(max-width:960px){ .beyond-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:960px){ .auto-grid { grid-template-columns: 1fr 1fr; } }
     @media(max-width:560px){ .beyond-grid { grid-template-columns: 1fr; } }
 
     /* FOOTER */
@@ -681,6 +682,17 @@
           <div class="amd-row"><span>Trigger</span><span>Every 15 mins — Gmail watch</span></div>
           <div class="amd-row"><span>Output</span><span>Auto-logged row in Sheets</span></div>
           <div class="amd-row"><span>Impact</span><span>Zero copy-paste — full audit trail</span></div>
+        </div>
+      </div>
+      <div class="auto-card fade-up">
+        <div class="live-tag"><div class="live-tag-dot"></div>Live &amp; Active</div>
+        <h3>AI Meeting Transcript Processor</h3>
+        <p>Watches a Google Drive folder and automatically extracts action items, owners, and deadlines from any uploaded meeting transcript — logging every task to Google Sheets and generating a formatted Gmail draft, without any manual effort.</p>
+        <div class="auto-tools"><span class="auto-tool">Google Apps Script</span><span class="auto-tool">Claude API</span><span class="auto-tool">Google Drive</span><span class="auto-tool">Google Sheets</span><span class="auto-tool">Gmail</span></div>
+        <div class="auto-meta">
+          <div class="amd-row"><span>Trigger</span><span>Every 5 mins — Drive folder watch</span></div>
+          <div class="amd-row"><span>Output</span><span>Action items in Sheets + Gmail draft</span></div>
+          <div class="amd-row"><span>Impact</span><span>Post-meeting admin reduced to zero</span></div>
         </div>
       </div>
     </div>
