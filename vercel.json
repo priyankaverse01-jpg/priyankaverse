@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/ai-learning", "destination": "/ai-learning.html" }
+  ]
+}
