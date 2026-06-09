@@ -209,6 +209,8 @@
     .amd-row { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; padding: 6px 0; }
     .amd-row span:first-child { color: var(--ink-2); min-width: 56px; flex-shrink: 0; }
     .amd-row span:last-child { color: var(--espresso); font-weight: 600; }
+    .card-read-link { display: inline-flex; align-items: center; margin-top: 16px; font-size: 0.875rem; font-weight: 700; color: var(--forest); transition: color 0.2s, gap 0.2s; gap: 4px; min-height: 44px; }
+    .card-read-link:hover { color: var(--gold); gap: 8px; }
     .learning-banner { margin-top: 16px; padding: 36px 40px; background: var(--espresso); border-radius: 12px; display: flex; align-items: flex-start; gap: 32px; box-shadow: 0 8px 32px var(--shadow-lg); }
     .lb-text h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
     .lb-text p { font-size: 0.95rem; color: var(--text-on-dark-2); line-height: 1.75; }
@@ -318,7 +320,7 @@
       .exp-sidebar { position: static; }
       .cases-grid { grid-template-columns: 1fr; }
       .auto-grid { grid-template-columns: 1fr 1fr; }
-      .learning-banner { flex-direction: column; gap: 20px; }
+    .learning-banner { flex-direction: column; gap: 20px; }
       .skills-grid { grid-template-columns: 1fr 1fr; }
       .certs-grid { grid-template-columns: 1fr 1fr; }
       .contact-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -338,7 +340,7 @@
       .nav-inner { padding: 0 16px; }
       .beyond-quote { padding: 24px 20px; }
       .open-panel { padding: 28px 20px; }
-      .learning-banner { padding: 24px 20px; }
+    .learning-banner { padding: 24px 20px; }
       .modal-body { padding: 16px 18px; }
       .modal-header { padding: 20px 22px 16px; }
       .exp-item { padding: 24px 20px; }
@@ -659,8 +661,8 @@
   <div class="container">
     <div class="fade-up">
       <div class="s-eyebrow dark">AI &amp; Automation</div>
-      <h2 class="s-title dark">Building the future of PM workflows.</h2>
-      <p class="s-sub dark">Learning automations that streamline daily project management work — freeing up time to focus on what matters.</p>
+      <h2 class="s-title dark">Three live automations. Built from scratch.</h2>
+      <p class="s-sub dark">Using Make.com, Google Apps Script, and Claude API to eliminate manual work from real PM workflows. All three are live and running.</p>
     </div>
     <div class="auto-grid">
       <div class="auto-card fade-up">
@@ -673,6 +675,7 @@
           <div class="amd-row"><span>Output</span><span>Personalised HTML email</span></div>
           <div class="amd-row"><span>Impact</span><span>Zero manual effort</span></div>
         </div>
+        <a href="/ai-learning#automation-1" class="card-read-link">Read full write-up →</a>
       </div>
       <div class="auto-card fade-up">
         <div class="live-tag"><div class="live-tag-dot"></div>Live &amp; Active</div>
@@ -684,6 +687,7 @@
           <div class="amd-row"><span>Output</span><span>Auto-logged row in Sheets</span></div>
           <div class="amd-row"><span>Impact</span><span>Zero copy-paste — full audit trail</span></div>
         </div>
+        <a href="/ai-learning#automation-2" class="card-read-link">Read full write-up →</a>
       </div>
       <div class="auto-card fade-up">
         <div class="live-tag"><div class="live-tag-dot"></div>Live &amp; Active</div>
@@ -695,12 +699,14 @@
           <div class="amd-row"><span>Output</span><span>Action items in Sheets + Gmail draft</span></div>
           <div class="amd-row"><span>Impact</span><span>Post-meeting admin reduced to zero</span></div>
         </div>
+        <a href="/ai-learning#automation-3" class="card-read-link">Read full write-up →</a>
       </div>
     </div>
     <div class="learning-banner fade-up">
       <div class="lb-text">
         <h3>Currently Learning</h3>
         <p>Building automation skills that support everyday project management — reducing manual work, improving tracking, and keeping projects moving without extra overhead.</p>
+        <a href="/ai-learning" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:11px 24px;border-radius:6px;background:var(--forest);color:var(--white);font-size:0.9rem;font-weight:700;min-height:44px;transition:background 0.2s;" onmouseover="this.style.background='var(--gold)'" onmouseout="this.style.background='var(--forest)'">Read Full Write-ups →</a>
         <div class="lb-pills">
           <span class="lb-pill active">Automation for PM · In Progress</span>
           <span class="lb-pill">Workflow Optimisation · Ongoing</span>
