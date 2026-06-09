@@ -206,8 +206,8 @@
     .auto-tools { display: flex; flex-wrap: wrap; gap: 8px; }
     .auto-tool { padding: 5px 13px; border-radius: 100px; background: var(--gold-l); border: 1px solid rgba(201,146,42,0.25); font-size: 0.8rem; font-weight: 600; color: var(--gold); }
     .auto-meta { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--cream-3); }
-    .amd-row { display: flex; justify-content: space-between; font-size: 0.9rem; padding: 6px 0; }
-    .amd-row span:first-child { color: var(--ink-2); }
+    .amd-row { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; padding: 6px 0; }
+    .amd-row span:first-child { color: var(--ink-2); min-width: 56px; flex-shrink: 0; }
     .amd-row span:last-child { color: var(--espresso); font-weight: 600; }
     .learning-banner { margin-top: 16px; padding: 36px 40px; background: var(--espresso); border-radius: 12px; display: flex; align-items: flex-start; gap: 32px; box-shadow: 0 8px 32px var(--shadow-lg); }
     .lb-text h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
@@ -290,8 +290,9 @@
     .beyond-quote { margin-top: 16px; padding: 36px 48px; background: rgba(255,255,255,0.05); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
     .beyond-quote p { font-family: var(--font-display); font-style: italic; font-size: 1.35rem; color: var(--white); line-height: 1.65; }
     @media(max-width:960px){ .beyond-grid { grid-template-columns: 1fr 1fr; } }
-    @media(max-width:960px){ .auto-grid { grid-template-columns: 1fr 1fr; } }
+    
     @media(max-width:560px){ .beyond-grid { grid-template-columns: 1fr; } }
+    @media(max-width:560px){ .auto-grid { grid-template-columns: 1fr; } }
 
     /* FOOTER */
     footer { background: var(--charcoal); padding: 44px 32px; border-top: 1px solid rgba(255,255,255,0.08); }
@@ -316,7 +317,7 @@
       .exp-layout { grid-template-columns: 1fr; }
       .exp-sidebar { position: static; }
       .cases-grid { grid-template-columns: 1fr; }
-      .auto-grid { grid-template-columns: 1fr; }
+      .auto-grid { grid-template-columns: 1fr 1fr; }
       .learning-banner { flex-direction: column; gap: 20px; }
       .skills-grid { grid-template-columns: 1fr 1fr; }
       .certs-grid { grid-template-columns: 1fr 1fr; }
