@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI & Automation Learning — Priyanka Lowanshi</title>
-  <meta name="description" content="How I'm building AI automations that solve real project management problems — three live projects, what I learned, and why it matters." />
+  <title>AI & Learning Lab — Priyanka Lowanshi</title>
+  <meta name="description" content="Everything I am building and learning with AI — personal projects, work tools, dashboards, and automations. Not all of it is related to project management. All of it is real." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,6 +23,8 @@
       --forest:     #2e5c3e;
       --gold:       #c9922a;
       --gold-l:     #fdf5e8;
+      --personal:   #3b5998;
+      --personal-l: #eef2fb;
       --text-on-dark:       #ffffff;
       --text-on-dark-2:     #e0ead0;
       --text-on-dark-muted: #a8c0a0;
@@ -31,7 +33,7 @@
       --shadow-lg:  rgba(28,43,30,0.30);
       --font-display: 'Playfair Display', Georgia, serif;
       --font-body:    'Inter', sans-serif;
-      --max-w: 860px;
+      --max-w: 900px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,83 +48,89 @@
     .nav-inner { max-width: 1120px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .nav-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--espresso); }
     .nav-logo em { font-style: italic; color: var(--gold); }
-    .nav-logo a { display: flex; align-items: center; gap: 10px; }
     .nav-back { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 6px; background: var(--espresso); color: var(--white); font-size: 0.875rem; font-weight: 700; min-height: 44px; transition: background 0.2s; }
     .nav-back:hover { background: var(--forest); }
-    .nav-back-arrow { font-size: 1rem; }
 
     /* PAGE HERO */
     .page-hero { background: var(--espresso); padding: 120px 0 72px; position: relative; overflow: hidden; }
     .page-hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(201,146,42,0.10) 0%, transparent 70%); pointer-events: none; }
     .hero-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
     .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--gold); }
-    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 20px; }
+    .page-hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 20px; }
     .page-hero h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
-    .page-hero-sub { font-size: 1.1rem; color: var(--text-on-dark-2); line-height: 1.85; max-width: 600px; margin-bottom: 36px; }
-    .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+    .page-hero-sub { font-size: 1.05rem; color: var(--text-on-dark-2); line-height: 1.9; max-width: 620px; margin-bottom: 36px; }
+    .hero-stats { display: flex; gap: 36px; flex-wrap: wrap; }
     .hero-stat { display: flex; flex-direction: column; gap: 4px; }
     .hero-stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
     .hero-stat-lbl { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-on-dark-muted); }
 
-    /* TOC */
-    .toc-strip { background: var(--forest); padding: 20px 0; }
-    .toc-inner { max-width: var(--max-w); margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .toc-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-on-dark-muted); margin-right: 8px; }
-    .toc-link { padding: 7px 16px; border-radius: 100px; border: 1px solid rgba(255,255,255,0.25); font-size: 0.875rem; font-weight: 500; color: var(--white); transition: background 0.2s, border-color 0.2s; min-height: 36px; display: inline-flex; align-items: center; }
-    .toc-link:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.5); }
+    /* SECTION DIVIDERS */
+    .category-header { padding: 72px 0 0; }
+    .cat-label-row { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
+    .cat-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .cat-badge.personal { background: var(--personal-l); border: 1px solid rgba(59,89,152,0.25); color: var(--personal); }
+    .cat-badge.work { background: #eaf5ee; border: 1px solid #a8d5b5; color: #1a6b35; }
+    .cat-badge-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .cat-badge.personal .cat-badge-dot { background: var(--personal); }
+    .cat-badge.work .cat-badge-dot { background: #1a6b35; }
+    .cat-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--espresso); line-height: 1.15; margin-bottom: 10px; }
+    .cat-desc { font-size: 1rem; color: var(--ink-3); line-height: 1.85; max-width: 600px; padding-bottom: 36px; border-bottom: 2px solid var(--cream-3); }
 
-    /* INTRO SECTION */
-    .intro-section { padding: 72px 0 48px; }
-    .intro-section p { font-size: 1.05rem; color: var(--ink-3); line-height: 1.9; margin-bottom: 20px; }
-    .intro-section p:last-child { margin-bottom: 0; }
-    .intro-pullquote { margin: 36px 0; padding: 24px 32px; background: var(--gold-l); border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; }
-    .intro-pullquote p { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--espresso) !important; line-height: 1.6 !important; margin: 0 !important; }
-
-    /* AUTOMATION SECTIONS */
-    .automation-section { padding: 72px 0; border-top: 1px solid var(--cream-3); }
-    .auto-number { font-family: var(--font-display); font-size: 5rem; font-weight: 700; color: var(--cream-3); line-height: 1; margin-bottom: -8px; }
-    .auto-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest); margin-bottom: 12px; }
-    .auto-eyebrow::before { content: ''; display: block; width: 20px; height: 2px; background: var(--forest); }
-    .auto-title { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--espresso); line-height: 1.2; margin-bottom: 16px; }
-    .live-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 100px; background: #eaf5ee; border: 1px solid #a8d5b5; font-size: 0.8rem; font-weight: 700; color: #1a6b35; margin-bottom: 32px; }
+    /* AUTOMATION CARDS */
+    .automation-section { padding: 48px 0 0; }
+    .auto-item { background: var(--white); border: 1px solid var(--cream-3); border-radius: 16px; padding: 40px; margin-bottom: 24px; box-shadow: 0 2px 8px var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
+    .auto-item:hover { box-shadow: 0 8px 32px var(--shadow-md); transform: translateY(-2px); }
+    .auto-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 8px; flex-wrap: wrap; }
+    .auto-num { font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; color: var(--cream-3); line-height: 1; flex-shrink: 0; }
+    .live-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 100px; background: #eaf5ee; border: 1px solid #a8d5b5; font-size: 0.8rem; font-weight: 700; color: #1a6b35; }
     .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #1a6b35; animation: pulse-g 2s infinite; }
     @keyframes pulse-g { 0%,100%{box-shadow:0 0 0 0 rgba(46,92,62,0.4)} 50%{box-shadow:0 0 0 5px rgba(46,92,62,0)} }
-
-    /* TOOL STRIP */
-    .tool-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
-    .tool-pill { padding: 6px 16px; border-radius: 100px; background: var(--gold-l); border: 1px solid rgba(201,146,42,0.3); font-size: 0.85rem; font-weight: 600; color: var(--gold); }
-
-    /* CONTENT BLOCKS */
-    .content-block { margin-bottom: 36px; }
-    .block-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--cream-3); }
-    .content-block p { font-size: 1rem; color: var(--ink-3); line-height: 1.9; }
-
-    /* HOW IT WORKS STEPS */
-    .steps { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
-    .step { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--cream-3); }
-    .step:last-child { border-bottom: none; }
-    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--espresso); color: var(--white); font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-    .step-body { flex: 1; }
-    .step-title { font-weight: 700; color: var(--espresso); font-size: 0.95rem; margin-bottom: 4px; }
-    .step-desc { font-size: 0.95rem; color: var(--ink-3); line-height: 1.75; }
-    .step-arrow { display: flex; justify-content: center; padding: 4px 0; color: var(--cream-3); font-size: 1.2rem; }
-
-    /* KEY ACHIEVEMENT CALLOUT */
-    .achievement { background: var(--espresso); border-radius: 12px; padding: 32px 36px; margin-top: 40px; display: flex; gap: 20px; align-items: flex-start; }
-    .ach-icon { font-size: 1.8rem; flex-shrink: 0; margin-top: 2px; }
-    .ach-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-    .ach-text { font-size: 1rem; color: var(--text-on-dark-2); line-height: 1.8; }
+    .auto-eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 8px; }
+    .auto-title { font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 1.75rem); font-weight: 700; color: var(--espresso); line-height: 1.2; margin-bottom: 20px; }
+    .tool-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tool-pill { padding: 5px 14px; border-radius: 100px; background: var(--gold-l); border: 1px solid rgba(201,146,42,0.3); font-size: 0.82rem; font-weight: 600; color: var(--gold); }
 
     /* META ROW */
-    .meta-row { display: flex; gap: 32px; flex-wrap: wrap; padding: 24px 0; border-top: 1px solid var(--cream-3); border-bottom: 1px solid var(--cream-3); margin: 32px 0; }
-    .meta-item { display: flex; flex-direction: column; gap: 4px; }
-    .meta-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-2); }
-    .meta-value { font-size: 0.95rem; font-weight: 600; color: var(--espresso); }
+    .meta-row { display: flex; gap: 24px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--cream-3); border-bottom: 1px solid var(--cream-3); margin-bottom: 28px; }
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
+    .meta-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-2); }
+    .meta-value { font-size: 0.9rem; font-weight: 600; color: var(--espresso); }
+
+    /* CONTENT BLOCKS */
+    .blocks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+    .content-block { background: var(--cream-2); border-radius: 10px; padding: 20px 22px; }
+    .content-block.full { grid-column: 1 / -1; }
+    .block-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .content-block p { font-size: 0.95rem; color: var(--ink-3); line-height: 1.85; }
+
+    /* HOW IT WORKS */
+    .steps { display: flex; flex-direction: column; gap: 0; }
+    .step { display: flex; gap: 16px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--cream-3); }
+    .step:last-child { border-bottom: none; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--espresso); color: var(--white); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .step-body { flex: 1; }
+    .step-title { font-weight: 700; color: var(--espresso); font-size: 0.9rem; margin-bottom: 3px; }
+    .step-desc { font-size: 0.9rem; color: var(--ink-3); line-height: 1.7; }
+
+    /* ACHIEVEMENT */
+    .achievement { background: var(--espresso); border-radius: 12px; padding: 28px 32px; margin-top: 28px; display: flex; gap: 18px; align-items: flex-start; }
+    .ach-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .ach-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 7px; }
+    .ach-text { font-size: 0.95rem; color: var(--text-on-dark-2); line-height: 1.8; }
+
+    /* COMING SOON CARDS */
+    .coming-section { padding: 48px 0 72px; }
+    .coming-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .coming-card { background: var(--white); border: 1px dashed var(--cream-3); border-radius: 12px; padding: 28px; transition: border-color 0.2s; }
+    .coming-card:hover { border-color: var(--gold); }
+    .coming-tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 100px; background: var(--cream-2); border: 1px solid var(--cream-3); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 14px; }
+    .coming-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--espresso); margin-bottom: 8px; }
+    .coming-card p { font-size: 0.9rem; color: var(--ink-3); line-height: 1.75; }
 
     /* BOTTOM CTA */
     .bottom-cta { background: var(--espresso); padding: 80px 0; text-align: center; }
     .bottom-cta h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; color: var(--white); margin-bottom: 16px; }
-    .bottom-cta p { font-size: 1rem; color: var(--text-on-dark-2); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+    .bottom-cta p { font-size: 1rem; color: var(--text-on-dark-2); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.8; }
     .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .btn-primary { padding: 15px 36px; border-radius: 6px; background: var(--forest); color: var(--white); font-size: 1rem; font-weight: 700; min-height: 52px; display: inline-flex; align-items: center; transition: background 0.2s, transform 0.2s; }
     .btn-primary:hover { background: var(--gold); transform: translateY(-2px); }
@@ -143,22 +151,28 @@
     /* RESPONSIVE */
     @media(max-width:768px){
       .page-hero { padding: 100px 0 56px; }
-      .hero-stats { gap: 20px; }
-      .toc-inner { gap: 6px; }
-      .auto-number { font-size: 3.5rem; }
+      .blocks-grid { grid-template-columns: 1fr; }
+      .coming-grid { grid-template-columns: 1fr; }
+      .auto-item { padding: 28px 24px; }
       .achievement { flex-direction: column; gap: 12px; padding: 24px; }
-      .meta-row { gap: 20px; }
-      .bottom-cta { padding: 60px 0; }
-      .cta-buttons { flex-direction: column; align-items: center; }
+      .meta-row { gap: 16px; }
     }
     @media(max-width:560px){
       .container { padding: 0 20px; }
       .nav-inner { padding: 0 20px; }
-      .toc-inner { padding: 0 20px; }
       .page-hero h1 { font-size: 2rem; }
-      .auto-title { font-size: 1.5rem; }
-      .intro-pullquote { padding: 20px 20px; }
+      .auto-title { font-size: 1.3rem; }
       .footer-inner { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 20px; }
+      .auto-item { padding: 24px 20px; }
+      .auto-item-top { flex-direction: column-reverse; gap: 8px; }
+      .auto-num { font-size: 2.5rem; color: var(--cream-3); }
+      .meta-row { flex-direction: column; gap: 12px; }
+      .auto-item-top > div:last-child { flex-direction: row; align-items: center; gap: 12px; }
+      .tool-strip { gap: 6px; }
+      .tool-pill { font-size: 0.78rem; padding: 4px 11px; }
+      .cat-desc { font-size: 0.95rem; }
+      .coming-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -168,16 +182,16 @@
 <nav id="navbar">
   <div class="nav-inner">
     <a href="/" class="nav-logo">Priyanka <em>Lowanshi</em></a>
-    <a href="/" class="nav-back"><span class="nav-back-arrow">←</span> Back to Home</a>
+    <a href="/" class="nav-back">← Back to Home</a>
   </div>
 </nav>
 
 <!-- PAGE HERO -->
 <section class="page-hero">
   <div class="container">
-    <div class="hero-eyebrow">AI &amp; Automation</div>
-    <h1>Building automations that <em>actually work.</em></h1>
-    <p class="page-hero-sub">I'm not just learning about AI tools — I'm building real automations that solve real problems in my day-to-day project management work. Here are three live projects, how they work, and what they taught me.</p>
+    <div class="hero-eyebrow">AI &amp; Learning Lab</div>
+    <h1>Everything I am <em>building and learning.</em></h1>
+    <p class="page-hero-sub">Live automations, dashboards, and tools — built from scratch while learning AI and programming. Each project here started with a real problem and ended with something that actually runs.</p>
     <div class="hero-stats">
       <div class="hero-stat">
         <div class="hero-stat-num">3</div>
@@ -195,311 +209,279 @@
   </div>
 </section>
 
-<!-- TOC -->
-<div class="toc-strip">
-  <div class="toc-inner">
-    <span class="toc-label">Jump to</span>
-    <a href="#automation-1" class="toc-link">01 — Wellness Reminder</a>
-    <a href="#automation-2" class="toc-link">02 — Request Tracker</a>
-    <a href="#automation-3" class="toc-link">03 — Transcript Processor</a>
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 1: PERSONAL PROJECTS -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="container">
+  <div class="category-header fade-up">
+    <div class="cat-label-row">
+      <div class="cat-badge personal"><div class="cat-badge-dot"></div>Personal</div>
+    </div>
+    <h2 class="cat-title">Personal Projects</h2>
+    <p class="cat-desc">Things I built to solve problems in my own life. Each one taught me something that carried forward into the next project.</p>
   </div>
 </div>
 
-<!-- INTRO -->
-<section class="intro-section">
-  <div class="container fade-up">
-    <p>Most project managers talk about automation. I decided to build it. Starting with Make.com and then graduating to Google Apps Script with Claude API, I've been creating automations that eliminate the manual, repetitive work that fills up a PM's day — email tracking, morning routines, meeting follow-ups.</p>
-    <p>Every automation below is live and running. None require paid tools beyond what I already use. All were built without a software engineering background — just curiosity, structured thinking, and a willingness to learn by doing.</p>
-    <div class="intro-pullquote">
-      <p>"The best PM skill I'm building right now isn't a certification. It's knowing how to make systems work for me instead of working for systems."</p>
+<!-- AUTOMATION 1 -->
+<div class="container">
+  <div class="automation-section">
+    <div class="auto-item fade-up" id="automation-1">
+      <div class="auto-item-top">
+        <div>
+          <div class="auto-eyebrow">Make.com · Gmail · Scheduler</div>
+          <h2 class="auto-title">Daily Morning Wellness Reminder</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          <div class="auto-num">01</div>
+          <div class="live-badge"><div class="live-dot"></div>Live &amp; Active</div>
+        </div>
+      </div>
+
+      <div class="tool-strip">
+        <span class="tool-pill">Make.com</span>
+        <span class="tool-pill">Gmail</span>
+        <span class="tool-pill">HTML Email</span>
+        <span class="tool-pill">Scheduler</span>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Daily at 8:00 AM IST</div></div>
+        <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">Personalised HTML email</div></div>
+        <div class="meta-item"><div class="meta-label">Effort after setup</div><div class="meta-value">Zero</div></div>
+      </div>
+
+      <div class="blocks-grid">
+        <div class="content-block">
+          <div class="block-label">What I Built</div>
+          <p>An automated daily reminder that sends a personalised HTML email to my inbox every morning at 8:00 AM — with three prompts: soak millet for Ambali, a motivational quote, and a reminder to eat roasted seeds. Built entirely in Make.com with no coding.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">Why I Built It</div>
+          <p>When mornings get busy, small habits slip. Instead of relying on memory or phone alarms, I built a system that delivers a structured nudge automatically — every day, without me touching it.</p>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">How It Works</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Schedule trigger fires at 8:00 AM IST</div><div class="step-desc">Make.com's scheduler activates the scenario daily at the exact time, without needing any device to be on.</div></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">HTML email is assembled with the three reminders</div><div class="step-desc">Make.com builds a formatted HTML email with structured headers and content — the same format every morning.</div></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Email delivered to Gmail inbox</div><div class="step-desc">It arrives before I start my day. I open it, read it, act on it. That is the entire workflow.</div></div></div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-label">What I Learned</div>
+          <p>How to connect a schedule trigger to a Gmail send action in Make.com, map dynamic content into HTML email format, and build a scenario that runs reliably without any manual input. This was my first ever automation — the one that made everything else feel possible.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">Skills This Built</div>
+          <p>Trigger-based automation logic, HTML email formatting, Make.com scenario structure, data field mapping, and debugging failed runs using execution history.</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-label">Key Achievement</div>
+          <div class="ach-text">My first live automation. A scheduled, personalised email that runs every morning with zero manual input. Proved to myself that I can build real working systems — not just read about them.</div>
+        </div>
+      </div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ═══ AUTOMATION 1 ══════════════════════════════════════════════ -->
-<section class="automation-section" id="automation-1">
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 2: WORK / PM PROJECTS -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="container">
+  <div class="category-header fade-up" style="padding-top:80px;">
+    <div class="cat-label-row">
+      <div class="cat-badge work"><div class="cat-badge-dot"></div>Professional</div>
+    </div>
+    <h2 class="cat-title">Professional Projects</h2>
+    <p class="cat-desc">Tools built to solve real problems in my day-to-day work — tracking requests, processing meeting notes, and cutting down on manual admin.</p>
+  </div>
+</div>
+
+<!-- AUTOMATION 2 -->
+<div class="container">
+  <div class="automation-section">
+    <div class="auto-item fade-up" id="automation-2">
+      <div class="auto-item-top">
+        <div>
+          <div class="auto-eyebrow">Make.com · Gmail · Google Sheets</div>
+          <h2 class="auto-title">Gmail to Google Sheets Request Tracker</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          <div class="auto-num">02</div>
+          <div class="live-badge"><div class="live-dot"></div>Live &amp; Active</div>
+        </div>
+      </div>
+
+      <div class="tool-strip">
+        <span class="tool-pill">Make.com</span>
+        <span class="tool-pill">Gmail</span>
+        <span class="tool-pill">Google Sheets</span>
+        <span class="tool-pill">Data Mapping</span>
+        <span class="tool-pill">Filter Logic</span>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Every 15 mins — Gmail watch</div></div>
+        <div class="meta-item"><div class="meta-label">Filter</div><div class="meta-value">"Request" in subject line</div></div>
+        <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">Auto-logged row in Sheets</div></div>
+        <div class="meta-item"><div class="meta-label">Columns logged</div><div class="meta-value">Date, Sender, Email, Subject, Status</div></div>
+      </div>
+
+      <div class="blocks-grid">
+        <div class="content-block">
+          <div class="block-label">What I Built</div>
+          <p>An automated request tracking system that watches Gmail every 15 minutes and logs every email with "Request" in the subject line into a Google Sheet — capturing date, sender name, sender email, subject, and a default status of "New".</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">Problem It Solves</div>
+          <p>Manually copy-pasting email details into a tracker is time-consuming and error-prone — especially across multiple active projects. This automation captures every request the moment it arrives, creating a clean audit trail with zero human effort.</p>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">How It Works</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Gmail watch triggers every 15 minutes</div><div class="step-desc">Make.com polls the inbox on a 15-minute cycle, checking for new emails since the last run.</div></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Filter checks subject for "Request" (case-insensitive)</div><div class="step-desc">Only matching emails proceed to the next step. Everything else is ignored.</div></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Email fields are mapped to Sheets columns</div><div class="step-desc">Date, sender name, sender email, and subject are extracted and routed to the correct column.</div></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">New row added with Status set to "New"</div><div class="step-desc">The row is inserted into the tracker instantly. I update the status as I action each request.</div></div></div>
+          </div>
+        </div>
+        <div class="content-block">
+          <div class="block-label">PM Relevance</div>
+          <p>This mirrors real-world workflows — stakeholder request tracking, escalation logging, and ticket intake. The watch-filter-log pattern is the same one that powers JIRA automation rules and helpdesk ticketing systems.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">What I Learned</div>
+          <p>How to connect Gmail to Google Sheets using Make.com, build a filter condition that keeps data clean, and design column structure before building the automation — a habit that directly mirrors how I approach tracker setup in professional projects.</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-label">Key Achievement</div>
+          <div class="ach-text">A real-time email tracking system that auto-logs all incoming requests to Google Sheets — the same workflow used in professional PM and operations teams. Zero copy-paste. Full audit trail. Runs every 15 minutes without any input from me.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTOMATION 3 -->
+<div class="container">
+  <div class="automation-section" style="padding-bottom:72px;">
+    <div class="auto-item fade-up" id="automation-3">
+      <div class="auto-item-top">
+        <div>
+          <div class="auto-eyebrow">Google Apps Script · Claude API · Google Drive · Gmail</div>
+          <h2 class="auto-title">AI Meeting Transcript Processor</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          <div class="auto-num">03</div>
+          <div class="live-badge"><div class="live-dot"></div>Live &amp; Active</div>
+        </div>
+      </div>
+
+      <div class="tool-strip">
+        <span class="tool-pill">Google Apps Script</span>
+        <span class="tool-pill">Claude API</span>
+        <span class="tool-pill">Google Drive</span>
+        <span class="tool-pill">Google Sheets</span>
+        <span class="tool-pill">Gmail</span>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Every 5 mins — Drive folder watch</div></div>
+        <div class="meta-item"><div class="meta-label">Input</div><div class="meta-value">.docx transcript in Drive</div></div>
+        <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">Action items in Sheets + Gmail draft</div></div>
+        <div class="meta-item"><div class="meta-label">AI Model</div><div class="meta-value">Claude API (Anthropic)</div></div>
+      </div>
+
+      <div class="blocks-grid">
+        <div class="content-block full">
+          <div class="block-label">What I Built</div>
+          <p>An end-to-end AI pipeline that watches a Google Drive folder and automatically processes any meeting transcript uploaded to it. Drop a .docx file in — Google Apps Script reads it, sends the content to the Claude API, and instructs the AI to extract all action items, owners, and deadlines. The results are logged as individual rows in Google Sheets and a formatted follow-up email is created as a Gmail draft, ready to review and send.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">Problem It Solves</div>
+          <p>After every meeting, reading through transcripts to pull out tasks, assign owners, log deadlines, and draft a follow-up can take 20 to 40 minutes. Across multiple meetings a week, across multiple projects, that time adds up fast. This automation reduces the entire process to one step: upload the file.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">PM Relevance</div>
+          <p>Post-meeting follow-up — extracting actions, assigning owners, logging tasks, communicating next steps — is one of the most time-consuming parts of project coordination. This automates it completely, and shows how AI can be embedded into structured PM workflows, not just used as a chat tool.</p>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">How It Works</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Upload .docx transcript to the "Meeting Transcripts" Drive folder</div><div class="step-desc">The only manual step. Drop the file in and everything else runs automatically.</div></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Apps Script detects the new file every 5 minutes</div><div class="step-desc">A time-based trigger scans the folder for unprocessed .docx files using a strict MIME type filter.</div></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">File is converted to Google Doc and text is extracted</div><div class="step-desc">A temporary Google Doc copy is created, text is read, and the copy is immediately deleted to keep the folder clean.</div></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Text is sent to Claude API with a structured extraction prompt</div><div class="step-desc">Claude reads the transcript and returns all action items, owners, and deadlines as structured JSON.</div></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Action items logged to Google Sheets — one row per task</div><div class="step-desc">Task, owner, deadline, and status ("Open") are written as separate rows in the tracker.</div></div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Gmail draft generated with formatted meeting summary</div><div class="step-desc">A ready-to-send follow-up email is created as a draft. I review, adjust if needed, and click Send.</div></div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-body"><div class="step-title">File renamed to "processed_" to prevent duplicate runs</div><div class="step-desc">The script skips any file with this prefix on future runs — each transcript is handled exactly once.</div></div></div>
+          </div>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">What I Learned</div>
+          <p>How to build a multi-step automation pipeline entirely in Google's cloud using Apps Script — no local machine, no paid third-party tools. How to call an external AI API, parse structured JSON responses, and route output to multiple destinations simultaneously. I also debugged a significant real-world issue: a missing MIME type filter caused the trigger to process all file types, generating thousands of duplicate files. Diagnosing and fixing this taught me how critical defensive coding and trigger hygiene are — skills that transfer directly to managing automated workflows in any environment.</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-label">Key Achievement</div>
+          <div class="ach-text">First project to integrate a live AI API call into a real working workflow. Turns a raw meeting transcript into a structured action item log and a ready-to-send email — reducing post-meeting admin time to zero.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- COMING SOON -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div style="background:var(--cream-2); padding:72px 0;">
   <div class="container">
-    <div class="fade-up">
-      <div class="auto-number">01</div>
-      <div class="auto-eyebrow">Make.com · Gmail · Scheduler</div>
-      <h2 class="auto-title">Daily Morning Wellness Reminder</h2>
-      <div class="live-badge"><div class="live-dot"></div>Live &amp; Active — runs every morning</div>
+    <div class="fade-up" style="margin-bottom:36px;">
+      <div class="hero-eyebrow" style="color:var(--forest);">— What's Next</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:var(--espresso);margin-bottom:10px;">More things in progress.</h2>
+      <p style="font-size:1rem;color:var(--ink-3);line-height:1.85;max-width:560px;">Not all of these will be PM tools. Some will be experiments. Some will solve personal problems. All of them will be real.</p>
     </div>
-
-    <div class="tool-strip fade-up">
-      <span class="tool-pill">Make.com</span>
-      <span class="tool-pill">Gmail</span>
-      <span class="tool-pill">HTML Email</span>
-      <span class="tool-pill">Scheduler</span>
-    </div>
-
-    <div class="meta-row fade-up">
-      <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Daily at 8:00 AM IST</div></div>
-      <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">Personalised HTML email</div></div>
-      <div class="meta-item"><div class="meta-label">Effort</div><div class="meta-value">Zero — fully automated</div></div>
-      <div class="meta-item"><div class="meta-label">Built with</div><div class="meta-value">Make.com free plan</div></div>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">What I Built</div>
-      <p>An automated daily wellness reminder that sends a personalised HTML email to my inbox every morning at 8:00 AM IST — built entirely in Make.com with zero coding. The email includes three reminders: soak millet for Ambali (a traditional fermented drink I prepare each day), a rotating motivational quote, and a reminder to eat roasted seeds. It arrives formatted and ready to read, every single day, without me having to think about it.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">Problem It Solves</div>
-      <p>My morning routine is important to me — it directly affects how I show up at work. But when mornings get busy, small healthy habits slip. This automation acts as a calm, consistent nudge. It removes the mental load of remembering these habits and replaces it with a reliable system. Every new request is handled automatically with zero human effort.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">How It Works</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <div class="step-title">Schedule trigger fires at 8:00 AM IST</div>
-            <div class="step-desc">Make.com's built-in scheduler activates the scenario at the exact time, every day, without needing my computer to be on.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <div class="step-title">HTML email is assembled</div>
-            <div class="step-desc">Make.com builds a formatted HTML email with the three wellness reminders — structured with headers, bullet points, and a clean layout.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <div class="step-title">Email sent to Gmail inbox</div>
-            <div class="step-desc">The finished email lands in my inbox every morning. I open it with my tea. Done.</div>
-          </div>
-        </div>
+    <div class="coming-grid fade-up">
+      <div class="coming-card">
+        <div class="coming-tag">Work Tool · In Progress</div>
+        <h3>Automatic Task Chaser</h3>
+        <p>Scans the action item tracker daily and sends reminder emails to task owners who are approaching or past their deadline — without me having to chase anyone manually.</p>
       </div>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">PM Relevance</div>
-      <p>This mirrors real-world project workflows: a scheduled trigger, a structured output, and a defined recipient. The same pattern — trigger, process, notify — is what powers automated status reports, deadline reminders, and stakeholder updates in professional PM environments. I used my personal wellness routine as a safe, low-stakes place to learn the pattern before applying it to work contexts.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">What I Learned</div>
-      <p>How to connect a schedule trigger to a Gmail send action inside Make.com, map dynamic fields into HTML email content, and structure a scenario so it runs reliably without any manual intervention. I also learned how to debug failed runs using Make.com's execution history — a skill that directly transfers to managing automated workflows in professional projects.</p>
-    </div>
-
-    <div class="achievement fade-up">
-      <div class="ach-icon">🏆</div>
-      <div>
-        <div class="ach-label">Key Achievement</div>
-        <div class="ach-text">Built my first fully live automation — a scheduled, personalised email that runs every morning without any manual input. Proved to myself that I can build reliable automated workflows, not just read about them.</div>
+      <div class="coming-card">
+        <div class="coming-tag">Work Tool · Planned</div>
+        <h3>Auto Stakeholder Report</h3>
+        <p>Every Friday, pulls open tasks from the tracker, summarises project status using AI, and emails a formatted report to stakeholders automatically.</p>
+      </div>
+      <div class="coming-card">
+        <div class="coming-tag">Personal · Planned</div>
+        <h3>Dashboard</h3>
+        <p>A personal tracking dashboard — what it tracks is still being decided. Could be habits, projects, reading, or something else entirely. Building it to learn frontend and database skills.</p>
+      </div>
+      <div class="coming-card">
+        <div class="coming-tag">Learning · Planned</div>
+        <h3>First App</h3>
+        <p>A small standalone app — purpose not finalised yet. The goal is to go beyond automations and build something with a real interface. Learning as I go.</p>
       </div>
     </div>
   </div>
-</section>
-
-<!-- ═══ AUTOMATION 2 ══════════════════════════════════════════════ -->
-<section class="automation-section" id="automation-2">
-  <div class="container">
-    <div class="fade-up">
-      <div class="auto-number">02</div>
-      <div class="auto-eyebrow">Make.com · Gmail · Google Sheets</div>
-      <h2 class="auto-title">Gmail to Google Sheets Request Tracker</h2>
-      <div class="live-badge"><div class="live-dot"></div>Live &amp; Active — runs every 15 minutes</div>
-    </div>
-
-    <div class="tool-strip fade-up">
-      <span class="tool-pill">Make.com</span>
-      <span class="tool-pill">Gmail</span>
-      <span class="tool-pill">Google Sheets</span>
-      <span class="tool-pill">Data Mapping</span>
-    </div>
-
-    <div class="meta-row fade-up">
-      <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Every 15 mins — Gmail watch</div></div>
-      <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">Auto-logged row in Sheets</div></div>
-      <div class="meta-item"><div class="meta-label">Filter</div><div class="meta-value">"Request" in subject line</div></div>
-      <div class="meta-item"><div class="meta-label">Columns logged</div><div class="meta-value">Date, Sender, Email, Subject, Status</div></div>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">What I Built</div>
-      <p>An automated request tracking system that watches my Gmail inbox every 15 minutes and automatically logs every incoming email with "Request" in the subject line into a Google Sheet. Each row captures the date received, sender name, sender email, subject line, and an initial status of "New" — creating a live, searchable request log with zero manual effort.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">Problem It Solves</div>
-      <p>In project management, tracking incoming requests is a daily reality. Manually copy-pasting email details into a tracker is time-consuming, error-prone, and easy to forget — especially during busy periods. This automation eliminates that entirely. Every new request is captured automatically the moment it arrives, creating a full audit trail that mirrors the kind of professional intake logging used by operations and PM teams.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">How It Works</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <div class="step-title">Gmail watch triggers every 15 minutes</div>
-            <div class="step-desc">Make.com polls the Gmail inbox on a 15-minute cycle, checking for new emails since the last run.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <div class="step-title">Filter checks for "Request" in subject</div>
-            <div class="step-desc">A condition filter (case-insensitive) screens out everything else. Only emails matching the keyword proceed to the next step.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <div class="step-title">Data fields are mapped to Sheets columns</div>
-            <div class="step-desc">Make.com extracts date, sender name, sender email, and subject from the email metadata and maps each field to the correct column in the Google Sheet.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <div class="step-title">New row added with Status = "New"</div>
-            <div class="step-desc">A new row is inserted into the "Lead and Request Tracker" sheet. Status defaults to "New" so I can update it as I action each request.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">PM Relevance</div>
-      <p>This mirrors real-world project workflows including stakeholder request tracking, escalation logging, and ticket management — workflows I manage manually every day at work. The same pattern (watch, filter, log) is what powers JIRA automation rules, Confluence request intake, and helpdesk ticketing systems. Building it from scratch gave me a practical understanding of how these systems work under the hood.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">What I Learned</div>
-      <p>How to connect Gmail to Google Sheets using Make.com, map email data fields to spreadsheet columns accurately, and build a filter condition that keeps the tracker clean and relevant. I also learned the importance of data structure upfront — designing the columns before building the automation saved significant rework later. This mirrors exactly how I approach tracker design in professional projects.</p>
-    </div>
-
-    <div class="achievement fade-up">
-      <div class="ach-icon">🏆</div>
-      <div>
-        <div class="ach-label">Key Achievement</div>
-        <div class="ach-text">Built a real-time email tracking system that automatically logs all incoming requests to Google Sheets — the same workflow used in professional PM and operations teams. Zero copy-paste, full audit trail, runs every 15 minutes without me touching it.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ AUTOMATION 3 ══════════════════════════════════════════════ -->
-<section class="automation-section" id="automation-3">
-  <div class="container">
-    <div class="fade-up">
-      <div class="auto-number">03</div>
-      <div class="auto-eyebrow">Google Apps Script · Claude API · Google Drive</div>
-      <h2 class="auto-title">AI Meeting Transcript Processor</h2>
-      <div class="live-badge"><div class="live-dot"></div>Live &amp; Active — runs every 5 minutes</div>
-    </div>
-
-    <div class="tool-strip fade-up">
-      <span class="tool-pill">Google Apps Script</span>
-      <span class="tool-pill">Claude API</span>
-      <span class="tool-pill">Google Drive</span>
-      <span class="tool-pill">Google Sheets</span>
-      <span class="tool-pill">Gmail</span>
-    </div>
-
-    <div class="meta-row fade-up">
-      <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Every 5 mins — Drive folder watch</div></div>
-      <div class="meta-item"><div class="meta-label">Input</div><div class="meta-value">.docx transcript uploaded to Drive</div></div>
-      <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">Action items in Sheets + Gmail draft</div></div>
-      <div class="meta-item"><div class="meta-label">AI Model</div><div class="meta-value">Claude API (Anthropic)</div></div>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">What I Built</div>
-      <p>An end-to-end AI-powered pipeline that watches a designated Google Drive folder and automatically processes any meeting transcript uploaded to it. When a .docx file is dropped in, Google Apps Script reads the content, sends it to the Claude API, and instructs the AI to extract all action items — including who each task is assigned to and what the deadline is. The extracted tasks are then logged as individual rows in Google Sheets, and a formatted Gmail draft is generated and ready to send. The entire process runs automatically every 5 minutes with zero manual input required after the transcript is uploaded.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">Problem It Solves</div>
-      <p>After every meeting, a project coordinator's job is to read through the transcript, pull out all the action items, identify who owns each one, note the deadlines, log them into a tracker, and send a follow-up summary. This process can take 20 to 40 minutes per meeting. With multiple meetings a week across multiple projects, that adds up fast. This automation reduces that entire process to a single action: upload the transcript file. Everything else happens automatically.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">How It Works</div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <div class="step-title">Upload .docx transcript to the "Meeting Transcripts" folder in Google Drive</div>
-            <div class="step-desc">This is the only manual step. Drop the file in the designated folder and the rest runs automatically.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <div class="step-title">Google Apps Script detects the new file every 5 minutes</div>
-            <div class="step-desc">A time-based trigger runs the script on a 5-minute cycle. It scans the folder for unprocessed .docx files using a strict MIME type filter to avoid false triggers.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <div class="step-title">Script converts .docx to Google Doc and reads the content</div>
-            <div class="step-desc">The file is temporarily converted using the Google Drive API, the text is extracted, and the temporary copy is immediately deleted to keep the folder clean.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <div class="step-title">Content is sent to Claude API with a structured prompt</div>
-            <div class="step-desc">The transcript text is sent to Anthropic's Claude API with an instruction to extract all action items, assigned owners, and deadlines. Claude returns the data as structured JSON.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-body">
-            <div class="step-title">Action items are logged to Google Sheets — one row per task</div>
-            <div class="step-desc">Each extracted action item is written as a separate row in the tracker, with columns for task description, owner, deadline, and status set to "Open".</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">6</div>
-          <div class="step-body">
-            <div class="step-title">Gmail draft is generated with a formatted summary</div>
-            <div class="step-desc">A ready-to-send follow-up email is created as a Gmail draft — with a meeting summary, the full action item list, owners, and deadlines. I review and click Send.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">7</div>
-          <div class="step-body">
-            <div class="step-title">Transcript is renamed to "processed_" to prevent duplicate runs</div>
-            <div class="step-desc">Once processed, the file is renamed with a "processed_" prefix. The script skips any file with this prefix on future runs, ensuring each transcript is handled exactly once.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">PM Relevance</div>
-      <p>This directly mirrors one of the most time-consuming parts of project coordination: post-meeting follow-up. Extracting action items, assigning owners, logging tasks, and communicating next steps are core PM responsibilities after every meeting. By automating this pipeline, I demonstrated that AI can be embedded directly into project coordination workflows — not as a chat tool, but as a structured, reliable process step. The same architecture could be adapted for any workflow where documents need to be read, processed, and acted on automatically.</p>
-    </div>
-
-    <div class="content-block fade-up">
-      <div class="block-label">What I Learned</div>
-      <p>How to build a multi-step automation pipeline using Google Apps Script entirely in Google's cloud — no local machine required, no third-party paid tools. I learned how to call an external AI API (Anthropic's Claude) from a script, parse the structured JSON response, and route the output to two different destinations simultaneously (Sheets and Gmail). I also debugged a significant real-world issue: a missing MIME type filter that caused the trigger to process all file types in the folder, resulting in thousands of duplicate files. Diagnosing and fixing this taught me how important defensive coding and trigger hygiene are in any automation — skills that directly transfer to managing automated workflows in production environments.</p>
-    </div>
-
-    <div class="achievement fade-up">
-      <div class="ach-icon">🏆</div>
-      <div>
-        <div class="ach-label">Key Achievement</div>
-        <div class="ach-text">Built an end-to-end AI automation that turns a raw meeting transcript into a structured action item log and a ready-to-send email summary — reducing post-meeting admin time to zero. First project to integrate a live AI API call into a real working workflow.</div>
-      </div>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- BOTTOM CTA -->
 <section class="bottom-cta">
   <div class="container">
     <h2>Want to work with someone building this?</h2>
-    <p>I'm actively looking for my next role where I can bring both international delivery experience and an automation-forward mindset.</p>
+    <p>I'm actively looking for my next role where I can bring both international delivery experience and an automation-forward mindset to a high-impact team.</p>
     <div class="cta-buttons">
       <a href="/#contact" class="btn-primary">Get in Touch</a>
       <a href="/" class="btn-outline">Back to My Portfolio</a>
