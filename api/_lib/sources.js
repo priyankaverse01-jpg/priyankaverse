@@ -43,6 +43,7 @@ export async function jsearch(windowDays) {
   const jobs = [];
   const searches = [
     ...INDIA_CITIES.map((c) => ({ query: `project manager OR product manager OR program manager OR product owner in ${c}, India`, country: 'in' })),
+    { query: 'hybrid project manager OR product manager OR program manager OR project coordinator in Pune, India', country: 'in' },
     { query: 'project manager OR product manager OR program manager remote', country: 'in', work_from_home: 'true' },
   ];
   for (const s of searches) {

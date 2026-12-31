@@ -18,7 +18,7 @@ export function titleMatches(title = '') {
 // Returns { keep, work_mode, is_pune } for a job.
 export function locationCheck(job) {
   const loc = `${job.location || ''} ${job.work_mode || ''}`;
-  const text = `${loc} ${(job.description || '').slice(0, 2000)}`;
+  const text = `${loc} ${job.title || ''} ${(job.description || '').slice(0, 4000)}`;
   const isPune = PUNE.test(loc);
   const isBlr = BLR.test(loc);
   const isMumbai = MUMBAI.test(loc);
@@ -59,7 +59,7 @@ export function fingerprint(job) {
 // Simple first-pass score (0-100). Claude does the real ranking at 7:45 AM.
 export function quickScore(job, loc) {
   let s = 50;
-  if (loc.is_pune) s += 25;
+  if (loc.is_pune) s += loc.work_mode === 'hybrid' ? 30 : 25;
   else if (loc.work_mode === 'remote') s += 15;
   else s += 10;
   if (/project\s+manager|program\s+manager|product\s+manager/i.test(job.title)) s += 10;
