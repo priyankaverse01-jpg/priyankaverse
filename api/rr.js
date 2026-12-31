@@ -1,4 +1,4 @@
-// Role Radar dashboard API: login by email link, read the pipeline, move cards.
+// Job Hunt dashboard API: login by email link, read the pipeline, move cards.
 // Only priyanka.verse01@gmail.com can ever receive a login link.
 
 import crypto from 'node:crypto';
@@ -6,7 +6,7 @@ import { select, update, upsert } from './_lib/db.js';
 
 const ALLOWED = 'priyanka.verse01@gmail.com';
 const SITE = 'https://www.priyankalowanshi.com';
-const FROM = 'Role Radar <onboarding@resend.dev>';
+const FROM = 'Job Hunt Dashboard <onboarding@resend.dev>';
 const STAGES = ['to_apply', 'applied', 'reached_out', 'not_useful'];
 const FIRST_LIVE_DAY = '2027-01-04';
 const SESSION_DAYS = 30;
@@ -53,13 +53,13 @@ async function login(req, res) {
   const link = `${SITE}/api/rr?a=verify&t=${encodeURIComponent(makeToken('login', 15 * 60))}`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#111">
 <p>Hi Priyanka,</p>
-<p>Here is your login link for Role Radar. It works for 15 minutes.</p>
-<p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#2e5c3e;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Open Role Radar</a></p>
+<p>Here is your login link for your Job Hunt dashboard. It works for 15 minutes.</p>
+<p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#2e5c3e;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Open Job Hunt dashboard</a></p>
 <p style="color:#555;font-size:13px">If you did not ask for this, ignore this email. Nobody else can use it.</p></div>`;
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM, to: [ALLOWED], subject: 'Your Role Radar login link', html }),
+    body: JSON.stringify({ from: FROM, to: [ALLOWED], subject: 'Your Job Hunt login link', html }),
   });
   return res.status(200).json({ ok: true, code: 'sent', message: 'Login link sent. Check your inbox.' });
 }
@@ -67,12 +67,12 @@ async function login(req, res) {
 function verify(req, res) {
   const url = new URL(req.url, SITE);
   if (!checkToken('login', url.searchParams.get('t'))) {
-    res.setHeader('Location', '/role-radar?expired=1');
+    res.setHeader('Location', '/job-hunt?expired=1');
     return res.status(302).end();
   }
   const session = makeToken('session', SESSION_DAYS * 86400);
   res.setHeader('Set-Cookie', `rr_session=${encodeURIComponent(session)}; Path=/; Max-Age=${SESSION_DAYS * 86400}; HttpOnly; Secure; SameSite=Lax`);
-  res.setHeader('Location', '/role-radar');
+  res.setHeader('Location', '/job-hunt');
   return res.status(302).end();
 }
 
