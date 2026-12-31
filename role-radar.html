@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Role Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f5f2;color:#1a1a1a;font-family:Inter,system-ui,sans-serif}
+  a{color:#c0392b}
+  button{font:inherit}
+  .hidden{display:none !important}
+  header{background:#fff;border-bottom:1px solid #ebe7e1;padding:16px 28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .dot{width:12px;height:12px;border-radius:50%;background:#c0392b}
+  .brand span.name{font-family:'Playfair Display',serif;font-size:26px;font-weight:700}
+  .ghost{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #e3ded7;background:#fff;color:#1a1a1a;cursor:pointer;font-size:14px;font-weight:500}
+  main{padding:24px 28px 40px}
+  h1{margin:0;font-family:'Playfair Display',serif;font-size:38px;line-height:1.1}
+  .sub{margin:6px 0 0;font-size:15px;color:#4a4a4a}
+  .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #ebe7e1;font-size:13px;font-weight:600;color:#333}
+  .chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .days{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:20px;padding:10px;background:#fff;border:1px solid #ebe7e1;border-radius:14px}
+  .days .label{font-size:13px;font-weight:600;color:#444;padding:0 6px}
+  .day{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #e3ded7;background:#fff;color:#1a1a1a;font-size:14px;font-weight:500;cursor:pointer}
+  .day[aria-pressed="true"]{background:#1a1a1a;color:#fff;border-color:#1a1a1a;font-weight:600}
+  .boardwrap{overflow-x:auto;padding-bottom:8px}
+  .board{display:grid;grid-template-columns:repeat(4,minmax(270px,1fr));gap:16px;min-width:1120px}
+  .col{border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:520px;max-height:calc(100vh - 230px);overflow-y:auto;outline:2px solid transparent;outline-offset:-2px}
+  .colhead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-12px;padding:4px 0 6px;z-index:2}
+  .colhead h2{margin:0;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
+  .colhead h2 i{width:10px;height:10px;border-radius:50%}
+  .count{min-width:24px;text-align:center;padding:2px 8px;border-radius:999px;background:#fff;font-size:12px;font-weight:700}
+  .empty{margin:0;padding:20px 8px;border:2px dashed rgba(0,0,0,.12);border-radius:10px;text-align:center;font-size:13px;color:#555}
+  .card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 12px rgba(0,0,0,.05);display:flex;flex-direction:column;gap:8px;cursor:grab}
+  .card.dragging{opacity:.5}
+  .daytag{align-self:flex-start;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.02em}
+  .who{display:flex;align-items:center;gap:10px}
+  .avatar{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff}
+  .who h3{margin:0;font-size:14px;font-weight:600;line-height:1.3}
+  .who p{margin:2px 0 0;font-size:13px;color:#4a4a4a}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tag{padding:3px 8px;border-radius:6px;background:#f2efea;font-size:12px;font-weight:500;color:#3a3a3a}
+  .ats{padding:3px 8px;border-radius:6px;font-size:12px;font-weight:600}
+  .ats.good{background:#dcfce7;color:#166534}
+  .ats.mid{background:#fef3c7;color:#854d0e}
+  .atswrap{position:relative;display:inline-flex;align-items:center;gap:4px}
+  .info{width:22px;height:22px;border-radius:50%;border:1px solid #d6cfc5;background:#fff;color:#854d0e;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+  .tip{position:absolute;top:28px;left:0;z-index:20;width:250px;background:#1a1a1a;color:#fff;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);display:flex;flex-direction:column;gap:6px;font-size:12px;line-height:1.45}
+  .tip b{font-weight:700}
+  .tip .miss{color:#fde68a}
+  .tip .hint{color:#cfcfcf;font-size:11px}
+  .actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 9px;border-radius:8px;border:1px solid #e8e3dc;background:#fff;color:#1a1a1a;text-decoration:none;font-size:12px;font-weight:600;cursor:pointer}
+  .btn.primary{background:#c0392b;border-color:#c0392b;color:#fff}
+  .btn.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .spacer{flex:1}
+  .next{width:32px;height:32px;border-radius:8px;border:0;background:#f2efea;color:#333;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+  .panel{background:#faf8f5;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#333}
+  .panel p{margin:0}
+  .panel .li a{color:#0a66c2;font-weight:600}
+  .extra{white-space:pre-line;word-break:break-word;color:#444}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:50}
+  .login{max-width:420px;margin:12vh auto;background:#fff;border:1px solid #ebe7e1;border-radius:16px;padding:32px}
+  .login h1{font-size:32px}
+  .login label{display:block;margin:20px 0 6px;font-size:14px;font-weight:600}
+  .login input{width:100%;min-height:44px;padding:0 12px;border:1px solid #d6cfc5;border-radius:10px;font:inherit;font-size:15px}
+  .login button{margin-top:14px;width:100%;min-height:44px;border:0;border-radius:10px;background:#c0392b;color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+  .note{margin:14px 0 0;font-size:14px;color:#444}
+  .loading{padding:60px;text-align:center;color:#555}
+  @media (max-width:640px){main{padding:16px}header{padding:12px 16px}h1{font-size:30px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot" aria-hidden="true"></span><span class="name">Role Radar</span></div>
+  <button type="button" class="ghost hidden" id="logout">Sign out</button>
+</header>
+
+<div id="loading" class="loading">Loading your pipeline...</div>
+
+<section id="login" class="login hidden" aria-labelledby="login-title">
+  <h1 id="login-title">Sign in</h1>
+  <p class="sub">Private dashboard. Enter your email to get a one-click login link.</p>
+  <form id="login-form">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <button type="submit">Send login link</button>
+  </form>
+  <p class="note" id="login-note" role="status"></p>
+</section>
+
+<main id="app" class="hidden">
+  <section class="top">
+    <div>
+      <h1>Your job pipeline</h1>
+      <p class="sub">Every day's jobs on one board. Drag a card, or press the arrow to move it forward.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <div class="days" role="group" aria-label="Show jobs from" id="days"></div>
+  <div class="boardwrap"><div class="board" id="board"></div></div>
+</main>
+
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+(function () {
+  var COLS = [
+    { id: 'to_apply', name: 'To apply', short: 'to apply', color: '#6366f1', tint: '#eef0ff', ink: '#3730a3' },
+    { id: 'applied', name: 'Applied', short: 'applied', color: '#0ea5e9', tint: '#e6f6fd', ink: '#075985' },
+    { id: 'reached_out', name: 'Reached out', short: 'reached out', color: '#a855f7', tint: '#f5edff', ink: '#6b21a8' },
+    { id: 'not_useful', name: 'Not useful', short: 'not useful', color: '#94a3b8', tint: '#f1f3f6', ink: '#334155' }
+  ];
+  var DAY_COLORS = [['#f1f5f9', '#334155'], ['#fdf2f8', '#9d174d'], ['#ecfeff', '#155e75'], ['#f0fdf4', '#166534'], ['#fff7ed', '#9a3412'], ['#f5f3ff', '#5b21b6']];
+  var AVATARS = ['#6366f1', '#0f766e', '#c0392b', '#0369a1', '#be185d', '#c2410c', '#7c3aed', '#15803d'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var ICON = {
+    out: '<path d="M7 17L17 7"></path><path d="M8 7h9v9"></path>',
+    doc: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"></path><path d="M14 3v5h5"></path>',
+    people: '<circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3 3-5 6-5s6 2 6 5"></path><path d="M16 11a3 3 0 1 0 0-6"></path><path d="M21 20c0-2-1.5-3.6-3.5-4.4"></path>',
+    copy: '<rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a1 1 0 0 1 1-1h10"></path>',
+    next: '<path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path>'
+  };
+
+  var state = { days: [], cards: [], filter: 'all', open: {}, dragId: null };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (v == null || v === false) return;
+      if (k === 'text') n.textContent = v;
+      else if (k === 'style') n.setAttribute('style', v);
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+      else n.setAttribute(k, v === true ? '' : v);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function icon(name) {
+    var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('width', '13'); s.setAttribute('height', '13'); s.setAttribute('viewBox', '0 0 24 24');
+    s.setAttribute('fill', 'none'); s.setAttribute('stroke', 'currentColor'); s.setAttribute('stroke-width', '2');
+    s.setAttribute('stroke-linecap', 'round'); s.setAttribute('stroke-linejoin', 'round'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = ICON[name];
+    return s;
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : null; }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.add('hidden'); }, 2400); }
+  function fmtDate(d) { var p = d.split('-'); return Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1]; }
+  function dayLabel(d) { return d.test ? 'Test · ' + fmtDate(d.date) : 'Day ' + d.day + ' · ' + fmtDate(d.date); }
+  function modeWord(m) { m = (m || '').toLowerCase(); return m === 'hybrid' ? 'Hybrid' : m === 'remote' ? 'Remote' : m ? 'Office' : ''; }
+  function city(loc) { return (loc || '').split(',')[0].trim(); }
+  function li(k, c) { return 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(k + ' ' + c); }
+  function parseMissing(s) {
+    var m = /Missing:\s*([^|]*)/i.exec(s || ''); var w = /Why:\s*(.*)$/i.exec(s || '');
+    return { missing: m ? m[1].trim() : (s || '').trim(), why: w ? w[1].trim() : '' };
+  }
+  function linkify(text) {
+    var frag = document.createDocumentFragment();
+    String(text || '').split(/(https?:\/\/[^\s)]+)/g).forEach(function (part) {
+      if (/^https?:\/\//.test(part)) frag.appendChild(el('a', { href: part, target: '_blank', rel: 'noopener noreferrer', text: part.replace(/^https?:\/\/(www\.)?/, '').slice(0, 48) }));
+      else if (part) frag.appendChild(document.createTextNode(part));
+    });
+    return frag;
+  }
+  function copy(text, what) {
+    if (!text) { toast('Nothing to copy yet'); return; }
+    navigator.clipboard.writeText(text).then(function () { toast(what + ' copied'); }, function () { toast('Copy failed, please try again'); });
+  }
+
+  async function api(a, opts) {
+    var r = await fetch('/api/rr?a=' + a, Object.assign({ credentials: 'same-origin' }, opts || {}));
+    if (r.status === 401) { showLogin(); throw new Error('signed out'); }
+    if (!r.ok) throw new Error('request failed');
+    return r.json();
+  }
+
+  function showLogin() {
+    $('loading').classList.add('hidden'); $('app').classList.add('hidden'); $('logout').classList.add('hidden');
+    $('login').classList.remove('hidden');
+    if (/expired=1/.test(location.search)) $('login-note').textContent = 'That link has expired. Send a new one.';
+  }
+
+  async function load() {
+    try {
+      var d = await api('data');
+      state.days = d.days; state.cards = d.cards;
+      $('loading').classList.add('hidden'); $('login').classList.add('hidden');
+      $('app').classList.remove('hidden'); $('logout').classList.remove('hidden');
+      if (location.search) history.replaceState(null, '', '/role-radar');
+      render();
+    } catch (e) {
+      if (e.message !== 'signed out') { $('loading').textContent = 'Could not load your pipeline. Refresh to try again.'; }
+    }
+  }
+
+  async function moveCard(id, stage) {
+    var c = state.cards.find(function (x) { return x.id === id; });
+    if (!c || c.stage === stage) return;
+    var before = c.stage; c.stage = stage; render();
+    try {
+      await api('move', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-RR': '1' }, body: JSON.stringify({ id: id, stage: stage }) });
+    } catch (e) { c.stage = before; render(); if (e.message !== 'signed out') toast('Could not save that move. Try again.'); }
+  }
+
+  function render() {
+    var dayIndex = {}; state.days.forEach(function (d, i) { dayIndex[d.date] = d; d.colorIdx = i % DAY_COLORS.length; });
+    var shown = state.cards.filter(function (c) { return state.filter === 'all' || c.date === state.filter; });
+
+    var chips = $('chips'); chips.textContent = '';
+    COLS.forEach(function (col) {
+      var n = shown.filter(function (c) { return c.stage === col.id; }).length;
+      chips.appendChild(el('span', { class: 'chip' }, [el('i', { style: 'background:' + col.color, 'aria-hidden': 'true' }), n + ' ' + col.short]));
+    });
+
+    var days = $('days'); days.textContent = '';
+    days.appendChild(el('span', { class: 'label', text: 'Show jobs from' }));
+    var opts = [{ key: 'all', label: 'All days' }].concat(state.days.slice().reverse().map(function (d) { return { key: d.date, label: dayLabel(d) }; }));
+    opts.forEach(function (o) {
+      days.appendChild(el('button', { type: 'button', class: 'day', 'aria-pressed': String(state.filter === o.key), text: o.label, onclick: function () { state.filter = o.key; render(); } }));
+    });
+
+    var board = $('board'); board.textContent = '';
+    COLS.forEach(function (col, ci) {
+      var cards = shown.filter(function (c) { return c.stage === col.id; });
+      var colEl = el('section', { class: 'col', 'aria-label': col.name, style: 'background:' + col.tint });
+      colEl.addEventListener('dragover', function (e) { e.preventDefault(); colEl.style.outlineColor = col.color; });
+      colEl.addEventListener('dragleave', function () { colEl.style.outlineColor = 'transparent'; });
+      colEl.addEventListener('drop', function (e) { e.preventDefault(); colEl.style.outlineColor = 'transparent'; if (state.dragId != null) moveCard(state.dragId, col.id); state.dragId = null; });
+      colEl.appendChild(el('div', { class: 'colhead', style: 'background:' + col.tint }, [
+        el('h2', { style: 'color:' + col.ink }, [el('i', { style: 'background:' + col.color, 'aria-hidden': 'true' }), col.name]),
+        el('span', { class: 'count', style: 'color:' + col.ink, text: String(cards.length) })
+      ]));
+      if (!cards.length) colEl.appendChild(el('p', { class: 'empty', text: state.cards.length ? 'Drop a card here' : (ci === 0 ? 'Your first jobs arrive on Mon 4 Jan.' : 'Nothing here yet') }));
+      cards.forEach(function (c) { colEl.appendChild(cardEl(c, ci, dayIndex[c.date])); });
+      board.appendChild(colEl);
+    });
+  }
+
+  function cardEl(c, ci, d) {
+    var dc = DAY_COLORS[d ? d.colorIdx : 0];
+    var card = el('article', { class: 'card', draggable: 'true' });
+    card.addEventListener('dragstart', function (e) { state.dragId = c.id; card.classList.add('dragging'); if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(c.id)); } });
+    card.addEventListener('dragend', function () { card.classList.remove('dragging'); });
+
+    card.appendChild(el('span', { class: 'daytag', style: 'background:' + dc[0] + ';color:' + dc[1], text: d ? dayLabel(d) : '' }));
+    var initial = (c.company || '?').trim().charAt(0).toUpperCase();
+    var av = AVATARS[(c.company || '').length % AVATARS.length];
+    card.appendChild(el('div', { class: 'who' }, [
+      el('span', { class: 'avatar', style: 'background:' + av, 'aria-hidden': 'true', text: initial }),
+      el('div', { style: 'min-width:0' }, [el('h3', { text: c.role }), el('p', { text: c.company })])
+    ]));
+
+    var tags = el('div', { class: 'tags' });
+    var where = [city(c.location), modeWord(c.mode)].filter(Boolean).join(' · ');
+    if (where) tags.appendChild(el('span', { class: 'tag', text: where }));
+    if (c.ats != null) {
+      var wrap = el('span', { class: 'atswrap' }, [el('span', { class: 'ats ' + (c.ats >= 90 ? 'good' : 'mid'), text: 'ATS ' + c.ats + '%' })]);
+      if (c.ats < 90) {
+        var info = el('button', { type: 'button', class: 'info', 'aria-label': 'Why is the ATS score ' + c.ats + '%?', 'aria-expanded': 'false', text: 'i' });
+        var pm = parseMissing(c.atsMissing);
+        var tip = el('div', { class: 'tip hidden', role: 'tooltip' }, [
+          el('b', { text: 'Why ' + c.ats + '% and not 90+' }),
+          el('span', { text: pm.why || 'Some keywords in the job are not in your resume.' }),
+          el('b', { text: 'Missing keywords' }),
+          el('span', { class: 'miss', text: pm.missing || 'Not listed' }),
+          el('span', { class: 'hint', text: 'Have any of these? Tell Claude and a new resume will be made.' })
+        ]);
+        var showTip = function () { tip.classList.remove('hidden'); info.setAttribute('aria-expanded', 'true'); };
+        var hideTip = function () { tip.classList.add('hidden'); info.setAttribute('aria-expanded', 'false'); };
+        info.addEventListener('mouseenter', showTip); info.addEventListener('focus', showTip); info.addEventListener('click', showTip);
+        info.addEventListener('mouseleave', hideTip); info.addEventListener('blur', hideTip);
+        wrap.appendChild(info); wrap.appendChild(tip);
+      }
+      tags.appendChild(wrap);
+    }
+    card.appendChild(tags);
+
+    var open = !!state.open[c.id];
+    var actions = el('div', { class: 'actions' });
+    var link = function (href, label, ic, title, primary) {
+      var u = safeUrl(href);
+      return el('a', { class: 'btn' + (primary ? ' primary' : ''), href: u || '#', target: '_blank', rel: 'noopener noreferrer', title: title, 'aria-disabled': u ? null : 'true' }, [icon(ic), label]);
+    };
+    actions.appendChild(link(c.apply, 'Apply', 'out', 'Apply on the job site', true));
+    actions.appendChild(link(c.resume, 'CV', 'doc', 'Tailored resume'));
+    actions.appendChild(link(c.cover, 'Cover', 'doc', 'Cover letter'));
+    actions.appendChild(el('button', { type: 'button', class: 'btn' + (open ? ' on' : ''), 'aria-expanded': String(open), title: 'Contacts and messages', onclick: function () { state.open[c.id] = !open; render(); } }, [icon('people'), 'People']));
+    actions.appendChild(el('span', { class: 'spacer' }));
+    if (ci < COLS.length - 1) {
+      actions.appendChild(el('button', { type: 'button', class: 'next', title: 'Move to ' + COLS[ci + 1].name, 'aria-label': 'Move ' + c.company + ' to ' + COLS[ci + 1].name, onclick: function () { moveCard(c.id, COLS[ci + 1].id); } }, [icon('next')]));
+    }
+    card.appendChild(actions);
+
+    if (open) {
+      var person = c.contactName && !/^not found/i.test(c.contactName)
+        ? (safeUrl(c.contactUrl) ? el('a', { href: c.contactUrl, target: '_blank', rel: 'noopener noreferrer', text: c.contactName }) : document.createTextNode(c.contactName))
+        : document.createTextNode('No names found yet');
+      var panel = el('div', { class: 'panel' }, [
+        el('p', null, [el('b', { text: 'Contact: ' }), person, c.contactTitle ? ', ' + c.contactTitle : '']),
+        el('p', { class: 'li' }, ['LinkedIn: ',
+          el('a', { href: li('project manager', c.company), target: '_blank', rel: 'noopener noreferrer', text: 'PMs' }), ' · ',
+          el('a', { href: li('product manager', c.company), target: '_blank', rel: 'noopener noreferrer', text: 'Product' }), ' · ',
+          el('a', { href: li('team lead', c.company), target: '_blank', rel: 'noopener noreferrer', text: 'Leads' })])
+      ]);
+      if (c.contactExtra) panel.appendChild(el('p', { class: 'extra' }, [linkify(c.contactExtra)]));
+      panel.appendChild(el('div', { class: 'actions' }, [
+        el('button', { type: 'button', class: 'btn', title: 'Copy LinkedIn message', onclick: function () { copy(c.linkedinMessage, 'LinkedIn message'); } }, [icon('copy'), 'Message']),
+        el('button', { type: 'button', class: 'btn', title: 'Copy outreach email', onclick: function () { copy(c.outreachEmail, 'Outreach email'); } }, [icon('copy'), 'Email'])
+      ]));
+      card.appendChild(panel);
+    }
+    return card;
+  }
+
+  $('login-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var note = $('login-note'); note.textContent = 'Sending...';
+    try {
+      var r = await fetch('/api/rr?a=login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('email').value }) });
+      var j = await r.json(); note.textContent = j.message || 'If this email is allowed, a login link has been sent.';
+    } catch (err) { note.textContent = 'Something went wrong. Try again in a minute.'; }
+  });
+  $('logout').addEventListener('click', async function () {
+    await fetch('/api/rr?a=logout', { method: 'POST', credentials: 'same-origin' });
+    showLogin();
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
