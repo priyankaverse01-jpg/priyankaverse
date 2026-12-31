@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import { select, update, upsert } from './_lib/db.js';
 
 const ALLOWED = 'priyanka.verse01@gmail.com';
-const SITE = 'https://priyankalowanshi.com';
+const SITE = 'https://www.priyankalowanshi.com';
 const FROM = 'Role Radar <onboarding@resend.dev>';
 const STAGES = ['to_apply', 'applied', 'reached_out', 'not_useful'];
 const FIRST_LIVE_DAY = '2027-01-04';
