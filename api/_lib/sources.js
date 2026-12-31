@@ -7,7 +7,7 @@ const NINJA = 'https://api.openwebninja.com';
 const UA = { 'User-Agent': 'priyankalowanshi-job-finder/1.0' };
 
 async function getJSON(url, headers = {}) {
-  const res = await fetch(url, { headers: { ...UA, ...headers } });
+  const res = await fetch(url, { headers: { ...UA, ...headers }, signal: AbortSignal.timeout(40000) });
   if (!res.ok) throw new Error(`${res.status} ${url.split('?')[0]} ${(await res.text()).slice(0, 300)}`);
   return res.json();
 }
@@ -66,16 +66,21 @@ export async function jsearch(windowDays) {
   return jobs;
 }
 
-export async function linkedin(windowDays) {
-  const jobs = [];
+export async function linkedin() {
   const locations = [...INDIA_CITIES.map((c) => `${c}, India`), 'India'];
-  for (const location of locations) {
+  const results = await Promise.allSettled(locations.map((location) => {
     const p = new URLSearchParams({
       query: 'Project Manager OR Product Manager OR Program Manager OR Product Owner OR Project Coordinator',
       location,
+      include_details: 'false',
       ...(location === 'India' ? { remote_jobs_only: 'true' } : {}),
     });
-    const data = await getJSON(`${NINJA}/realtime-linkedin-data/search?${p}`, ninjaHeaders());
+    return getJSON(`${NINJA}/realtime-linkedin-data/search?${p}`, ninjaHeaders()).then((data) => ({ location, data }));
+  }));
+  const ok = results.filter((r) => r.status === 'fulfilled').map((r) => r.value);
+  if (!ok.length) throw results[0].reason;
+  const jobs = [];
+  for (const { location, data } of ok) {
     for (const j of listOf(data)) {
       jobs.push({
         source: 'linkedin',
@@ -84,7 +89,7 @@ export async function linkedin(windowDays) {
         location: j.job_location || [j.job_city, j.job_country].filter(Boolean).join(', '),
         work_mode: location === 'India' ? 'remote' : null,
         url: j.job_apply_link || (j.job_id ? `https://www.linkedin.com/jobs/view/${j.job_id}` : null),
-        description: j.job_description,
+        description: j.job_description || null,
         salary: j.job_salary_string || null,
         posted_at: j.job_posted_at_datetime_utc || j.job_posted_at_date || null,
         raw: { id: j.job_id, company_id: j.job_linkedin_company_id },
