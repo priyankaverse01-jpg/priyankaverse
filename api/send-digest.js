@@ -6,6 +6,7 @@ import { isAuthorized, todayIST } from './_lib/auth.js';
 
 const TO = 'priyanka.verse01@gmail.com';
 const FROM = 'Priyanka Job Finder <onboarding@resend.dev>';
+const DASHBOARD_LINK = '<p style="font-family:Arial,sans-serif;font-size:14px;margin:0 0 16px"><a href="https://priyankalowanshi.com/role-radar" style="display:inline-block;padding:10px 16px;background:#c0392b;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Open your Role Radar dashboard</a></p>';
 
 export default async function handler(req, res) {
   if (!isAuthorized(req)) return res.status(401).json({ error: 'unauthorized' });
@@ -19,7 +20,7 @@ export default async function handler(req, res) {
   const send = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM, to: [TO], subject: digest.subject, html: digest.html }),
+    body: JSON.stringify({ from: FROM, to: [TO], subject: digest.subject, html: DASHBOARD_LINK + digest.html }),
   });
   const result = await send.json();
   if (!send.ok) {
