@@ -42,13 +42,12 @@ function signedIn(req) {
 
 async function login(req, res) {
   const email = String(req.body?.email || '').trim().toLowerCase();
-  const reply = { ok: true, message: 'If this email is allowed, a login link has been sent. It works for 15 minutes.' };
-  if (email !== ALLOWED) return res.status(200).json(reply);
+  if (email !== ALLOWED) return res.status(200).json({ ok: false, code: 'not_allowed', message: 'Email ID not allowed. Enter valid email ID.' });
 
   // At most one link a minute, so nobody can flood the inbox.
   const [last] = await select('settings', 'select=value&key=eq.rr_last_login');
   const lastAt = last ? Number(last.value) : 0;
-  if (Date.now() - lastAt < 60 * 1000) return res.status(200).json(reply);
+  if (Date.now() - lastAt < 60 * 1000) return res.status(200).json({ ok: true, code: 'wait', message: 'A login link was just sent. Check your inbox, or try again in a minute.' });
   await upsert('settings', [{ key: 'rr_last_login', value: Date.now() }], 'key');
 
   const link = `${SITE}/api/rr?a=verify&t=${encodeURIComponent(makeToken('login', 15 * 60))}`;
@@ -62,7 +61,7 @@ async function login(req, res) {
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: FROM, to: [ALLOWED], subject: 'Your Role Radar login link', html }),
   });
-  return res.status(200).json(reply);
+  return res.status(200).json({ ok: true, code: 'sent', message: 'Login link sent. Check your inbox.' });
 }
 
 function verify(req, res) {
