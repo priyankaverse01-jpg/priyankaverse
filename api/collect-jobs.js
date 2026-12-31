@@ -20,11 +20,15 @@ export default async function handler(req, res) {
   const report = {};
   let foundToday = 0;
 
-  for (const [name, fetchSource] of Object.entries(SOURCES)) {
-    if (only && only !== name) continue;
+  const names = Object.keys(SOURCES).filter((n) => !only || n === only);
+  // Fetch every source at the same time so the whole run fits in Vercel's time limit.
+  const fetched = await Promise.allSettled(names.map((n) => SOURCES[n](states[n]?.window_days || WINDOW_STEPS[0])));
+
+  for (const [i, name] of names.entries()) {
     const windowDays = states[name]?.window_days || WINDOW_STEPS[0];
     try {
-      const raw = await fetchSource(windowDays);
+      if (fetched[i].status === 'rejected') throw fetched[i].reason;
+      const raw = fetched[i].value;
       const rows = [];
       for (const job of raw) {
         if (!job.title || !job.url) continue;
