@@ -94,6 +94,11 @@
   .login button{margin-top:14px;width:100%;min-height:48px;border:0;border-radius:6px;background:var(--forest);color:#fff;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 4px 16px rgba(46,92,62,.35)}
   .login button:hover{background:var(--gold)}
   .note{margin:14px 0 0;font-size:14px;color:var(--ink-3)}
+  .modal{position:fixed;inset:0;background:rgba(17,26,19,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+  .modal-box{background:var(--cream);border-radius:8px;padding:24px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:center}
+  .modal-box p{margin:0 0 18px;font-size:16px;font-weight:600;color:var(--ink);line-height:1.5}
+  .modal-box.bad p{color:#8a2a1c}
+  .modal-box button{min-height:44px;padding:0 28px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
   .loading{padding:60px;text-align:center;color:var(--ink-3)}
   @media (max-width:640px){main{padding:16px}.nav-inner{padding:0 16px}.hero{padding:28px 16px}h1{font-size:34px}.brand small{display:none}}
 </style>
@@ -139,6 +144,7 @@
   </main>
 </div>
 
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-msg"><div class="modal-box" id="modal-box"><p id="modal-msg"></p><button type="button" id="modal-ok">OK</button></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 
 <script>
@@ -353,13 +359,22 @@
     return card;
   }
 
+  function popup(msg, bad) {
+    $('modal-msg').textContent = msg;
+    $('modal-box').className = 'modal-box' + (bad ? ' bad' : '');
+    $('modal').classList.remove('hidden');
+    $('modal-ok').focus();
+  }
+  $('modal-ok').addEventListener('click', function () { $('modal').classList.add('hidden'); if ($('modal-box').classList.contains('bad')) { $('email').focus(); $('email').select(); } });
   $('login-form').addEventListener('submit', async function (e) {
     e.preventDefault();
     var note = $('login-note'); note.textContent = 'Sending...';
     try {
       var r = await fetch('/api/rr?a=login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: $('email').value }) });
-      var j = await r.json(); note.textContent = j.message || 'If this email is allowed, a login link has been sent.';
-    } catch (err) { note.textContent = 'Something went wrong. Try again in a minute.'; }
+      var j = await r.json();
+      note.textContent = '';
+      popup(j.message || 'Something went wrong. Try again in a minute.', j.code === 'not_allowed');
+    } catch (err) { note.textContent = ''; popup('Something went wrong. Try again in a minute.', true); }
   });
   $('logout').addEventListener('click', async function () {
     await fetch('/api/rr?a=logout', { method: 'POST', credentials: 'same-origin' });
