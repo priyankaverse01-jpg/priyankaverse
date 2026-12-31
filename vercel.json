@@ -1,10 +1,13 @@
 {
+  "redirects": [
+    { "source": "/role-radar", "destination": "/job-hunt", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/ai-learning", "destination": "/ai-learning.html" },
-    { "source": "/role-radar", "destination": "/role-radar.html" }
+    { "source": "/job-hunt", "destination": "/role-radar.html" }
   ],
   "headers": [
-    { "source": "/role-radar(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] }
+    { "source": "/(job-hunt|role-radar)(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }, { "key": "Cache-Control", "value": "no-store" }] }
   ],
   "crons": [
     { "path": "/api/collect-jobs", "schedule": "0 23 * * *" },

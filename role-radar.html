@@ -107,7 +107,7 @@
 <body>
 <header>
   <div class="nav-inner">
-    <a class="brand" href="/role-radar"><span class="brand-name">Priyanka <em>Lowanshi</em></span><small>Job Hunt · Private Dashboard</small></a>
+    <a class="brand" href="/job-hunt"><span class="brand-name">Priyanka <em>Lowanshi</em></span><small>Job Hunt · Private Dashboard</small></a>
     <button type="button" class="ghost hidden" id="logout">Sign out</button>
   </div>
 </header>
@@ -233,7 +233,7 @@
       state.days = d.days; state.cards = d.cards;
       $('loading').classList.add('hidden'); $('login').classList.add('hidden');
       $('app').classList.remove('hidden'); $('logout').classList.remove('hidden');
-      if (location.search) history.replaceState(null, '', '/role-radar');
+      if (location.search) history.replaceState(null, '', '/job-hunt');
       render();
     } catch (e) {
       if (e.message !== 'signed out') { $('loading').textContent = 'Could not load your pipeline. Refresh to try again.'; }
