@@ -70,6 +70,11 @@
     .cat-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 16px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
     .cat-badge.personal { background: var(--personal-l); border: 1px solid rgba(59,89,152,0.25); color: var(--personal); }
     .cat-badge.work { background: #eaf5ee; border: 1px solid #a8d5b5; color: #1a6b35; }
+    .cat-badge.career { background: #fdf5e8; border: 1px solid #e6cf9f; color: #8a5f12; }
+    .cat-badge.career .cat-badge-dot { background: #8a5f12; }
+    .live-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 22px; border-radius: 6px; background: var(--forest); color: var(--white); font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+    .live-link:hover { background: var(--gold); }
+    .live-note { margin-top: 10px; font-size: 0.85rem; color: var(--ink-3); }
     .cat-badge-dot { width: 7px; height: 7px; border-radius: 50%; }
     .cat-badge.personal .cat-badge-dot { background: var(--personal); }
     .cat-badge.work .cat-badge-dot { background: #1a6b35; }
@@ -194,7 +199,7 @@
     <p class="page-hero-sub">Live automations, dashboards, and tools — built from scratch while learning AI and programming. Each project here started with a real problem and ended with something that actually runs.</p>
     <div class="hero-stats">
       <div class="hero-stat">
-        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-num">4</div>
         <div class="hero-stat-lbl">Live Automations</div>
       </div>
       <div class="hero-stat">
@@ -372,7 +377,7 @@
 
 <!-- AUTOMATION 3 -->
 <div class="container">
-  <div class="automation-section" style="padding-bottom:72px;">
+  <div class="automation-section">
     <div class="auto-item fade-up" id="automation-3">
       <div class="auto-item-top">
         <div>
@@ -443,6 +448,96 @@
 </div>
 
 <!-- ═══════════════════════════════════════════════════════════════ -->
+<!-- SECTION 3: CAREER PROJECTS -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div class="container">
+  <div class="category-header fade-up" style="padding-top:80px;">
+    <div class="cat-label-row">
+      <div class="cat-badge career"><div class="cat-badge-dot"></div>Career</div>
+    </div>
+    <h2 class="cat-title">Career Projects</h2>
+    <p class="cat-desc">Tools I built to run my own job search like a project: daily delivery, tracked progress, no manual hunting.</p>
+  </div>
+</div>
+
+<!-- AUTOMATION 4 -->
+<div class="container">
+  <div class="automation-section" style="padding-bottom:72px;">
+    <div class="auto-item fade-up" id="automation-4">
+      <div class="auto-item-top">
+        <div>
+          <div class="auto-eyebrow">Vercel · Supabase · Claude · Resend · Google Drive</div>
+          <h2 class="auto-title">Job Hunt Dashboard and Daily Job Email</h2>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          <div class="auto-num">04</div>
+          <div class="live-badge"><div class="live-dot"></div>Live &amp; Active</div>
+        </div>
+      </div>
+
+      <div class="tool-strip">
+        <span class="tool-pill">Vercel</span>
+        <span class="tool-pill">Supabase</span>
+        <span class="tool-pill">Claude AI</span>
+        <span class="tool-pill">Resend</span>
+        <span class="tool-pill">Google Drive</span>
+      </div>
+
+      <div class="meta-row">
+        <div class="meta-item"><div class="meta-label">Trigger</div><div class="meta-value">Daily, before 8 AM IST</div></div>
+        <div class="meta-item"><div class="meta-label">Sources</div><div class="meta-value">37 job boards, APIs and alerts</div></div>
+        <div class="meta-item"><div class="meta-label">Output</div><div class="meta-value">10 jobs a day, each with a tailored resume, cover letter and outreach kit</div></div>
+        <div class="meta-item"><div class="meta-label">Cost</div><div class="meta-value">Free tools only</div></div>
+      </div>
+
+      <div class="blocks-grid">
+        <div class="content-block full">
+          <div class="block-label">What I Built</div>
+          <p>A daily job search system that finds 10 relevant roles every morning and emails them to me in one table. Each job comes with an ATS-scored tailored resume, a cover letter, a LinkedIn message, an outreach email and links to the hiring team. Everything also lands on a private dashboard on this site, where I move each job through four stages: To apply, Applied, Reached out, Not useful.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">Problem It Solves</div>
+          <p>Searching dozens of portals, rewriting a resume for every role and finding the right person to message can take two to three hours a day. Most of that time is searching and formatting, not applying. This system does the preparation overnight, so my time goes into applying and reaching out.</p>
+        </div>
+        <div class="content-block">
+          <div class="block-label">PM Relevance</div>
+          <p>I ran this like a delivery project: requirements first, a risk review before building, staged testing and a fixed go-live date. The dashboard is a Kanban board with daily intake, clear stages and measurable progress, the same structure I use to run sprints and track deliverables at work.</p>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">How It Works</div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Jobs are collected early every morning</div><div class="step-desc">A scheduled function on Vercel pulls new Project, Product and Program Manager roles from job APIs and company career pages into a Supabase database.</div></div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Job alert emails are read and added</div><div class="step-desc">Alerts from portals like Naukri, Indeed and Glassdoor are read automatically, and matching jobs join the same list.</div></div></div>
+            <div class="step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Duplicates are removed and jobs are ranked by location</div><div class="step-desc">Pune hybrid comes first, then Pune office, Bangalore, Mumbai and remote roles.</div></div></div>
+            <div class="step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Claude picks the best 10 and tailors a resume for each</div><div class="step-desc">Each resume is scored against the job's keywords with a 90% target, using only my real experience. Missing keywords are listed so I can decide what to add.</div></div></div>
+            <div class="step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Cover letters, outreach messages and contacts are prepared</div><div class="step-desc">The resume and cover letter for each job are saved as Google Docs in a dated Day folder in Google Drive.</div></div></div>
+            <div class="step"><div class="step-num">6</div><div class="step-body"><div class="step-title">One email arrives around 8 AM</div><div class="step-desc">It lists all 10 jobs in tables, with links to apply, the resume, the cover letter and the hiring team.</div></div></div>
+            <div class="step"><div class="step-num">7</div><div class="step-body"><div class="step-title">The private dashboard updates on its own</div><div class="step-desc">I sign in with a one-time email link and drag each job from To apply to Applied or Reached out as I work through them.</div></div></div>
+          </div>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">What I Learned</div>
+          <p>How to connect several tools into one system: Vercel for scheduled code, Supabase as the database, Claude for writing and ranking, Resend for email and Google Drive for files. How to build a private, login-protected page on my own site at no cost. I also fixed real problems: hybrid jobs labelled as office jobs because sources send short summaries, a login that didn't hold because my site forwards to "www", and an AI environment that couldn't reach the job APIs, solved by splitting collection and writing.</p>
+        </div>
+        <div class="content-block full">
+          <div class="block-label">See It Live</div>
+          <a class="live-link" href="https://www.priyankalowanshi.com/job-hunt" target="_blank" rel="noopener">View the Job Hunt Dashboard <span aria-hidden="true">&rarr;</span></a>
+          <p class="live-note">Private dashboard. Visitors see the login page; only I can sign in.</p>
+        </div>
+      </div>
+
+      <div class="achievement">
+        <div class="ach-icon">🏆</div>
+        <div>
+          <div class="ach-label">Key Achievement</div>
+          <div class="ach-text">A job search that runs every morning without me: 10 matched roles with tailored resumes and outreach kits, waiting in my inbox and on my dashboard before I start my day. It turns job hunting into a tracked pipeline.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
 <!-- COMING SOON -->
 <!-- ═══════════════════════════════════════════════════════════════ -->
 <div style="background:var(--cream-2); padding:72px 0;">
@@ -464,9 +559,9 @@
         <p>Every Friday, pulls open tasks from the tracker, summarises project status using AI, and emails a formatted report to stakeholders automatically.</p>
       </div>
       <div class="coming-card">
-        <div class="coming-tag">Personal · Planned</div>
+        <div class="coming-tag">Career · Done</div>
         <h3>Dashboard</h3>
-        <p>A personal tracking dashboard — what it tracks is still being decided. Could be habits, projects, reading, or something else entirely. Building it to learn frontend and database skills.</p>
+        <p>Built as my private Job Hunt Dashboard, with a login, a database and drag-and-drop stages. See project 04 above.</p>
       </div>
       <div class="coming-card">
         <div class="coming-tag">Learning · Planned</div>
