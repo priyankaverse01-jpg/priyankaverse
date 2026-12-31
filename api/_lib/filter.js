@@ -27,11 +27,11 @@ export function locationCheck(job) {
 
   if (isPune) return { keep: true, work_mode: isRemote ? 'remote' : isHybrid ? 'hybrid' : 'office', is_pune: true };
   if (isBlr) return { keep: true, work_mode: isRemote ? 'remote' : isHybrid ? 'hybrid' : 'office', is_pune: false };
-  // Mumbai: office only (hybrid preference is Pune or Bangalore).
-  if (isMumbai) return { keep: !isHybrid || isRemote, work_mode: isRemote ? 'remote' : 'office', is_pune: false };
+  if (isMumbai) return { keep: true, work_mode: isRemote ? 'remote' : isHybrid ? 'hybrid' : 'office', is_pune: false };
   if (isRemote) {
     const where = job.location || '';
-    const open = REMOTE_OK_REGION.test(where) || (!REMOTE_BLOCKED.test(where) && !where.trim());
+    // Remote anywhere is fine, inside or outside India, unless it is limited to a region she cannot work from.
+    const open = REMOTE_OK_REGION.test(where) || !REMOTE_BLOCKED.test(where);
     return { keep: open, work_mode: 'remote', is_pune: false };
   }
   return { keep: false, work_mode: null, is_pune: false };
