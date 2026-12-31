@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Role Radar</title>
+<title>Priyanka Lowanshi · Job Hunt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,9 +18,10 @@
   .hidden{display:none !important}
   header{position:sticky;top:0;z-index:30;background:rgba(244,249,244,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--cream-3)}
   .nav-inner{padding:0 32px;height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .brand{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;font-weight:600;color:var(--ink);text-decoration:none}
+  .brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;line-height:1.15}
+  .brand-name{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;font-weight:600;color:var(--ink)}
   .brand em{font-style:italic;color:var(--gold)}
-  .brand small{font-family:Inter,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-left:10px}
+  .brand small{font-family:Inter,sans-serif;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--forest)}
   .ghost{min-height:44px;padding:0 22px;border-radius:6px;border:0;background:var(--ink);color:#fff;cursor:pointer;font-size:.9rem;font-weight:700}
   .ghost:hover{background:var(--forest)}
   .hero{background:var(--ink);color:#fff;padding:40px 32px 36px;position:relative;overflow:hidden}
@@ -100,13 +101,13 @@
   .modal-box.bad p{color:#8a2a1c}
   .modal-box button{min-height:44px;padding:0 28px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
   .loading{padding:60px;text-align:center;color:var(--ink-3)}
-  @media (max-width:640px){main{padding:16px}.nav-inner{padding:0 16px}.hero{padding:28px 16px}h1{font-size:34px}.brand small{display:none}}
+  @media (max-width:640px){main{padding:16px}.nav-inner{padding:0 16px}.hero{padding:28px 16px}h1{font-size:34px}.brand small{font-size:.6rem}}
 </style>
 </head>
 <body>
 <header>
   <div class="nav-inner">
-    <a class="brand" href="/role-radar">Priyanka <em>Lowanshi</em><small>Role Radar</small></a>
+    <a class="brand" href="/role-radar"><span class="brand-name">Priyanka <em>Lowanshi</em></span><small>Job Hunt · Private Dashboard</small></a>
     <button type="button" class="ghost hidden" id="logout">Sign out</button>
   </div>
 </header>
@@ -115,8 +116,7 @@
 
 <div id="login" class="loginwrap hidden">
 <section class="login" aria-labelledby="login-title">
-  <div class="eyebrow"><i aria-hidden="true"></i><span>Private dashboard</span></div>
-  <h1 id="login-title">Role <em>Radar</em></h1>
+  <h1 id="login-title">Private <em>Dashboard</em></h1>
   <p class="sub">Enter your email to get a one-click login link.</p>
   <form id="login-form">
     <label for="email">Email</label>
@@ -131,7 +131,7 @@
   <section class="hero">
     <div class="top">
       <div>
-        <div class="eyebrow"><i aria-hidden="true"></i><span>Role Radar · Private</span></div>
+        <div class="eyebrow"><i aria-hidden="true"></i><span>Job Hunt · Private Dashboard</span></div>
         <h1>Your job <em>pipeline.</em></h1>
         <p class="sub">Every day's jobs on one board. Drag a card, or press the arrow to move it forward.</p>
       </div>
