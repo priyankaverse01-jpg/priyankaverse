@@ -8,12 +8,25 @@ const UA = { 'User-Agent': 'priyankalowanshi-job-finder/1.0' };
 
 async function getJSON(url, headers = {}) {
   const res = await fetch(url, { headers: { ...UA, ...headers } });
-  if (!res.ok) throw new Error(`${res.status} ${url.split('?')[0]}`);
+  if (!res.ok) throw new Error(`${res.status} ${url.split('?')[0]} ${(await res.text()).slice(0, 300)}`);
   return res.json();
 }
 
 function ninjaHeaders() {
   return { 'x-api-key': process.env.OPENWEBNINJA_API_KEY };
+}
+
+// Find the jobs array whatever shape the API returns.
+function listOf(data) {
+  if (Array.isArray(data)) return data;
+  for (const k of ['data', 'jobs', 'results']) {
+    const v = data?.[k];
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === 'object') {
+      for (const k2 of ['jobs', 'data', 'results']) if (Array.isArray(v[k2])) return v[k2];
+    }
+  }
+  return [];
 }
 
 // Map a window in days to the closest date filter the APIs accept.
@@ -35,7 +48,7 @@ export async function jsearch(windowDays) {
   for (const s of searches) {
     const p = new URLSearchParams({ ...s, date_posted: datePosted(windowDays), num_pages: '1' });
     const data = await getJSON(`${NINJA}/jsearch/search-v2?${p}`, ninjaHeaders());
-    for (const j of data.data || []) {
+    for (const j of listOf(data)) {
       jobs.push({
         source: 'jsearch',
         title: j.job_title,
@@ -58,15 +71,12 @@ export async function linkedin(windowDays) {
   const locations = [...INDIA_CITIES.map((c) => `${c}, India`), 'India'];
   for (const location of locations) {
     const p = new URLSearchParams({
-      query: SEARCH_TITLES.slice(0, 10).join(' OR '),
+      query: 'Project Manager OR Product Manager OR Program Manager OR Product Owner OR Project Coordinator',
       location,
-      date_posted: datePosted(windowDays) === 'week' ? 'past_week' : 'past_month',
-      include_details: 'true',
-      num_pages: '1',
       ...(location === 'India' ? { remote_jobs_only: 'true' } : {}),
     });
     const data = await getJSON(`${NINJA}/realtime-linkedin-data/search?${p}`, ninjaHeaders());
-    for (const j of data.data || []) {
+    for (const j of listOf(data)) {
       jobs.push({
         source: 'linkedin',
         title: j.job_title,
@@ -95,7 +105,7 @@ export async function indeed(windowDays) {
       num_pages: '1',
     });
     const data = await getJSON(`${NINJA}/realtime-indeed-data/search?${p}`, ninjaHeaders());
-    for (const j of data.data || []) {
+    for (const j of listOf(data)) {
       jobs.push({
         source: 'indeed',
         title: j.job_title,
