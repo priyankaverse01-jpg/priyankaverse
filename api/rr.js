@@ -55,7 +55,7 @@ async function login(req, res) {
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#111">
 <p>Hi Priyanka,</p>
 <p>Here is your login link for Role Radar. It works for 15 minutes.</p>
-<p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#c0392b;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Open Role Radar</a></p>
+<p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#2e5c3e;color:#fff;text-decoration:none;border-radius:8px;font-weight:bold">Open Role Radar</a></p>
 <p style="color:#555;font-size:13px">If you did not ask for this, ignore this email. Nobody else can use it.</p></div>`;
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
