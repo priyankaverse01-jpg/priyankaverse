@@ -352,6 +352,37 @@
       .footer-inner { flex-direction: column; text-align: center; gap: 8px; }
     }
   </style>
+<style>
+/* BEYOND WORK: take a breath */
+#beyond{overflow:clip}
+#beyond .container{max-width:1320px}
+.by{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:center}
+.by .s-sub{max-width:34ch}
+.by-breath{display:flex;align-items:center;gap:48px;margin-top:48px;padding-left:16px}
+#by-go{position:relative;flex:none;width:160px;height:160px;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;font:700 18px/1.3 var(--font-body);padding:30px}
+#by-go i{position:absolute;inset:0;border-radius:50%;background:var(--forest);border:2px solid #e8b84b;transition:transform 4s ease-in-out,background .3s}
+#by-go::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(232,184,75,.5);transition:transform 4s ease-in-out}
+#by-go span{position:relative}#by-go:hover i{background:#3a7350}#by-go:focus-visible{outline:3px solid #e8b84b;outline-offset:20px}
+#by-go.in i{transform:scale(1.1)}#by-go.in::before{transform:scale(1.14)}#by-go.out i,#by-go.out::before{transform:scale(.94)}
+.by-noise{color:#fff;font-size:16px;line-height:1.4}.by-noise b{display:block;font:700 46px/1.1 var(--font-display);font-variant-numeric:lining-nums tabular-nums}
+.by-say{min-height:54px;margin-top:44px;color:var(--text-on-dark-2);font-size:17px;line-height:1.6}
+.by-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.by-tile{display:grid;grid-template-columns:minmax(0,1fr);transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.by-tile>*{grid-area:1/1;border-radius:12px;padding:24px 22px;min-height:236px;transition:opacity .5s,transform .7s,visibility .5s}
+.by-msg{display:flex;flex-direction:column;justify-content:space-between;gap:20px;width:100%;border:0;text-align:left;background:var(--gold-l);color:var(--ink);cursor:pointer;opacity:0;visibility:hidden;transform:rotateX(70deg);font-family:var(--font-body)}
+.by-msg strong{font-size:21px;line-height:1.3;font-weight:600}.by-msg span{font-size:15px;line-height:1.45;border-top:1px solid #d9b56f;padding-top:12px}
+.by-msg:hover{background:#fff}.by-msg:focus-visible{outline:3px solid #e8b84b;outline-offset:4px}
+.by-calm{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2)}
+.by-calm h3{font:600 22px/1.25 var(--font-display);color:#fff}.by-calm em{display:block;font:600 16px/1.45 var(--font-body);color:#e8b84b;margin:8px 0 10px}.by-calm p{font-size:15px;line-height:1.6;color:var(--text-on-dark-2)}
+.by-tile.loud{transform:translate(var(--x),var(--y)) rotate(var(--r))}
+.by-tile.loud .by-msg{opacity:1;visibility:visible;transform:none;animation:by-jit var(--d) ease-in-out infinite alternate}
+.by-tile.loud .by-calm{opacity:0;visibility:hidden;transform:rotateX(-70deg)}
+@keyframes by-jit{from{transform:translate(-5px,4px) rotate(-1.3deg)}to{transform:translate(6px,-6px) rotate(1.5deg)}}
+#beyond .beyond-quote{margin-top:64px}
+@media(max-width:960px){.by{grid-template-columns:minmax(0,1fr);gap:44px}.by-tiles{grid-template-columns:1fr 1fr}.by .s-sub{max-width:520px}}
+@media(max-width:560px){.by-tiles{grid-template-columns:minmax(0,1fr);gap:16px}.by-tile>*{min-height:170px}.by-tile.loud{transform:rotate(calc(var(--r)*.5))}#by-go{width:150px;height:150px;font-size:17px;padding:20px}.by-say{min-height:0}}
+@media(prefers-reduced-motion:reduce){.by-tile,.by-tile *,#by-go i,#by-go::before{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -762,48 +793,11 @@
 
 <!-- ═══ BEYOND WORK ═══════════════════════════════════════════════ -->
 <section id="beyond" class="section section-dark">
-  <div class="container">
-    <div class="fade-up">
-      <div class="s-eyebrow">Beyond Work</div>
-      <h2 class="s-title light">A person, not just a professional.</h2>
-      <p class="s-sub light">The habits and interests that keep me grounded, focused, and clear-headed — inside and outside of work.</p>
-    </div>
-    <div class="beyond-grid">
-      <div class="beyond-card fade-up">
-        <div class="beyond-icon">🧘</div>
-        <h3>Yoga &amp; Pranayama</h3>
-        <p>Yoga is a daily practice for me — not just movement, but a way of staying calm and intentional. Pranayama and breathwork help me show up with clarity, which directly carries into how I manage pressure at work.</p>
-      </div>
-      <div class="beyond-card fade-up">
-        <div class="beyond-icon">🧠</div>
-        <h3>Meditation</h3>
-        <p>I meditate regularly to stay present and reduce mental noise. It's one of the main reasons I can hold steady during high-stakes delivery moments — the stillness I build daily is what I draw on under pressure.</p>
-      </div>
-      <div class="beyond-card fade-up">
-        <div class="beyond-icon">🌿</div>
-        <h3>Mindful Eating &amp; Wellness</h3>
-        <p>I'm deeply intentional about what I eat and how I treat my body. From intermittent fasting to whole foods, I believe the discipline you bring to your health carries over into how you work and lead.</p>
-      </div>
-      <div class="beyond-card fade-up">
-        <div class="beyond-icon">📚</div>
-        <h3>Reading</h3>
-        <p>Books are how I think slowly in a fast-moving world. I read across health, personal growth, and leadership — always looking for a new lens on how to live and work with more intention.</p>
-      </div>
-      <div class="beyond-card fade-up">
-        <div class="beyond-icon">🌱</div>
-        <h3>Continuous Self-Growth</h3>
-        <p>I invest in myself the same way I invest in my projects — consistently and deliberately. Whether it's a new certification, a new habit, or a new perspective, I'm always in the process of becoming better.</p>
-      </div>
-      <div class="beyond-card fade-up">
-        <div class="beyond-icon">⚖️</div>
-        <h3>Balance as a Practice</h3>
-        <p>I believe the best PMs aren't just productive — they're sustainable. Taking care of my mind and body isn't separate from my professional life. It's what makes everything else possible.</p>
-      </div>
-    </div>
-    <div class="beyond-quote fade-up">
+  <div class="container"><div class="by"><div><div class="s-eyebrow">Beyond Work</div><h2 class="s-title light">A person, not just a professional.</h2><p class="s-sub light">Every project comes with noise. These six habits are how I turn it down.</p>
+  <div class="by-breath"><button type="button" id="by-go"><i></i><span>Take a breath with me</span></button><div class="by-noise"><b>0%</b>noise level</div></div><p class="by-say" aria-live="polite"></p></div>
+  <div class="by-tiles"><article class="by-tile" style="--x:-10px;--y:8px;--r:-4deg;--d:2.1s"><button type="button" class="by-msg"><strong>Can you join in 2 minutes?</strong><span>Handled by: Yoga &amp; Pranayama</span></button><div class="by-calm"><h3>Yoga &amp; Pranayama</h3><em>My daily stand-up, minus the meeting.</em><p>Movement and breathwork keep me calm and intentional. That carries straight into how I manage pressure at work.</p></div></article><article class="by-tile" style="--x:6px;--y:-12px;--r:3deg;--d:1.7s"><button type="button" class="by-msg"><strong>Everything is top priority.</strong><span>Handled by: Meditation</span></button><div class="by-calm"><h3>Meditation</h3><em>Noise cancelling, no headphones needed.</em><p>The stillness I build daily is what I draw on in high-stakes delivery moments.</p></div></article><article class="by-tile" style="--x:10px;--y:10px;--r:-2.5deg;--d:2.4s"><button type="button" class="by-msg"><strong>Lunch? After this call.</strong><span>Handled by: Mindful Eating &amp; Wellness</span></button><div class="by-calm"><h3>Mindful Eating &amp; Wellness</h3><em>Quality control starts on my plate.</em><p>From intermittent fasting to whole foods, the discipline carries over into how I work and lead.</p></div></article><article class="by-tile" style="--x:-4px;--y:-6px;--r:3.5deg;--d:1.9s"><button type="button" class="by-msg"><strong>Final_v7_<wbr>actual_final.xlsx</strong><span>Handled by: Reading</span></button><div class="by-calm"><h3>Reading</h3><em>Slow thinking in a fast inbox.</em><p>Health, personal growth and leadership. Always looking for a new lens on how to live and work.</p></div></article><article class="by-tile" style="--x:8px;--y:12px;--r:-3.5deg;--d:2.2s"><button type="button" class="by-msg"><strong>We have always done it this way.</strong><span>Handled by: Continuous Self-Growth</span></button><div class="by-calm"><h3>Continuous Self-Growth</h3><em>Next version: always in progress.</em><p>A new certification, a new habit, a new perspective. I invest in myself the way I invest in my projects.</p></div></article><article class="by-tile" style="--x:-8px;--y:-4px;--r:2.5deg;--d:1.8s"><button type="button" class="by-msg"><strong>Just one small change. It is 6 PM.</strong><span>Handled by: Balance as a Practice</span></button><div class="by-calm"><h3>Balance as a Practice</h3><em>The one dependency I never let slip.</em><p>The best PMs are sustainable, not just productive. Looking after my mind and body makes everything else possible.</p></div></article></div></div><div class="beyond-quote fade-up">
       <p>"You will never change your life until you change the habits you do daily. The secret of your success lies in your daily routine."</p>
-    </div>
-  </div>
+    </div></div>
 </section>
 
 <!-- ═══ CONTACT ════════════════════════════════════════════════════ -->
@@ -887,6 +881,30 @@
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); observer.unobserve(e.target); }});
   }, { threshold: 0.08 });
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+<script>
+/* Beyond Work: take a breath */
+{
+const sec=document.querySelector('#beyond'),tiles=[...sec.querySelectorAll('.by-tile')],go=sec.querySelector('#by-go'),lab=go.querySelector('span'),num=sec.querySelector('.by-noise b'),say=sec.querySelector('.by-say');
+let timers=[],busy=false;
+const left=()=>tiles.filter(t=>t.classList.contains('loud')).length;
+const meter=()=>{const n=left();num.textContent=Math.round(n/6*100)+'%';if(!n&&!busy){lab.textContent='Bring the noise back';say.textContent='Inbox at peace. Same calm, same person, on event day.'}};
+const loud=on=>{tiles.forEach(t=>t.classList.toggle('loud',on));meter()};
+const rest='Six messages every project manager knows. Take one breath, or tap them one at a time.';
+const noisy=()=>{loud(true);lab.textContent='Take a breath with me';say.textContent=rest};
+const after=(ms,f)=>timers.push(setTimeout(f,ms));
+go.addEventListener('click',()=>{
+ if(busy)return;
+ if(!left()){noisy();return}
+ busy=true;const q=tiles.filter(t=>t.classList.contains('loud'));
+ go.className='in';lab.textContent='Breathe in';say.textContent='Four seconds in. Nothing is on fire.';
+ q.forEach((t,i)=>after(900+i*6600/q.length,()=>{t.classList.remove('loud');meter()}));
+ after(4000,()=>{go.className='out';lab.textContent='Breathe out';say.textContent='Four seconds out. Still nothing on fire.'});
+ after(8000,()=>{busy=false;go.className='';meter()});
+});
+tiles.forEach(t=>t.querySelector('.by-msg').addEventListener('click',()=>{t.classList.remove('loud');meter()}));
+noisy();
+}
 </script>
 </body>
 </html>
