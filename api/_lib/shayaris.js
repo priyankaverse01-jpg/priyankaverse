@@ -6,7 +6,7 @@
 export const SHAYARIS = [
   {
     poet: 'Mirza Ghalib',
-    devanagari: 'हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले\nबहुत निकले मिरे अरमान लेकिन फिर भी कम निकले',
+    devanagari: 'हज़ारों ख़्वाहिशें ऐसी कि हर ख़्वाहिश पे दम निकले\nबहुत निकले मेरे अरमान लेकिन फिर भी कम निकले',
     roman: 'Hazaaron khwahishen aisi ki har khwahish pe dam nikle\nBahut nikle mere armaan lekin phir bhi kam nikle',
     meaning: 'A thousand desires, each one worth dying for. Many of my wishes came true, and still it was not enough.',
   },
@@ -30,7 +30,7 @@ export const SHAYARIS = [
   },
   {
     poet: 'Momin Khan Momin',
-    devanagari: 'तुम मिरे पास होते हो गोया\nजब कोई दूसरा नहीं होता',
+    devanagari: 'तुम मेरे पास होते हो गोया\nजब कोई दूसरा नहीं होता',
     roman: 'Tum mere paas hote ho goya\nJab koi doosra nahin hota',
     meaning: 'When no one else is around, it feels as if you are right here with me.',
   },
@@ -168,7 +168,7 @@ export const SHAYARIS = [
   },
   {
     poet: 'Mirza Ghalib',
-    devanagari: 'आह को चाहिए इक उम्र असर होते तक\nकौन जीता है तिरी ज़ुल्फ़ के सर होते तक',
+    devanagari: 'आह को चाहिए इक उम्र असर होते तक\nकौन जीता है तेरी ज़ुल्फ़ के सर होते तक',
     roman: 'Aah ko chahiye ik umr asar hote tak\nKaun jeeta hai teri zulf ke sar hote tak',
     meaning: 'A sigh needs a lifetime before it has any effect. Who lives long enough to win you over?',
   },
