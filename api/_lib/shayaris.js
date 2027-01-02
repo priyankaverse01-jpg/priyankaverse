@@ -36,9 +36,9 @@ export const SHAYARIS = [
   },
   {
     poet: 'Mir Taqi Mir',
-    devanagari: 'इब्तिदा-ए-इश्क़ है रोता है क्या\nआगे आगे देखिए होता है क्या',
-    roman: 'Ibtida-e-ishq hai, rota hai kya\nAage aage dekhiye hota hai kya',
-    meaning: 'This is only the beginning of love. Why cry already? Wait and see what comes next.',
+    devanagari: 'राह-ए-दूर-ए-इश्क़ में रोता है क्या\nआगे आगे देखिए होता है क्या',
+    roman: 'Raah-e-door-e-ishq mein rota hai kya\nAage aage dekhiye hota hai kya',
+    meaning: 'The road of love is long. Why cry already? Wait and see what comes next.',
   },
   {
     poet: 'Kabir',
@@ -132,8 +132,8 @@ export const SHAYARIS = [
   },
   {
     poet: 'Mirza Ghalib',
-    devanagari: 'बस-कि दुश्वार है हर काम का आसाँ होना\nआदमी को भी मयस्सर नहीं इंसाँ होना',
-    roman: 'Bas-ki dushwaar hai har kaam ka aasaan hona\nAadmi ko bhi mayassar nahin insaan hona',
+    devanagari: 'बस-कि दुश्वार है हर काम का आसाँ होना\nआदमी को भी मुयस्सर नहीं इंसाँ होना',
+    roman: 'Bas-ki dushwaar hai har kaam ka aasaan hona\nAadmi ko bhi muyassar nahin insaan hona',
     meaning: 'It is hard for anything to be easy. Even a man does not easily get to be truly human.',
   },
   {
@@ -162,9 +162,9 @@ export const SHAYARIS = [
   },
   {
     poet: 'Dagh Dehlvi',
-    devanagari: 'उर्दू है जिस का नाम हमीं जानते हैं \'दाग़\'\nसारे जहाँ में धूम हमारी ज़बाँ की है',
-    roman: 'Urdu hai jis ka naam hameen jaante hain Dagh\nSaare jahaan mein dhoom hamaari zabaan ki hai',
-    meaning: 'Only we truly know the language called Urdu, Dagh. Our language is celebrated all over the world.',
+    devanagari: 'उर्दू है जिस का नाम हमीं जानते हैं \'दाग़\'\nहिन्दोस्ताँ में धूम हमारी ज़बाँ की है',
+    roman: 'Urdu hai jis ka naam hameen jaante hain Dagh\nHindostan mein dhoom hamaari zabaan ki hai',
+    meaning: 'Only we truly know the language called Urdu, Dagh. Our language is celebrated all over Hindustan.',
   },
   {
     poet: 'Mirza Ghalib',
