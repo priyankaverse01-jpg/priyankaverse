@@ -196,7 +196,7 @@
 
     /* AUTOMATION */
     #automation { background: var(--cream-2); }
-    .auto-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 52px; }
+    .auto-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 52px; }
     .auto-card { background: var(--white); border: 1px solid var(--cream-3); border-radius: 12px; padding: 32px; box-shadow: 0 2px 8px var(--shadow); transition: box-shadow 0.2s, transform 0.2s; }
     .auto-card:hover { box-shadow: 0 8px 28px var(--shadow-md); transform: translateY(-3px); }
     .live-tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 100px; background: #eaf5ee; border: 1px solid #a8d5b5; font-size: 0.8rem; font-weight: 700; color: #1a6b35; margin-bottom: 16px; }
@@ -662,8 +662,8 @@
   <div class="container">
     <div class="fade-up">
       <div class="s-eyebrow dark">AI &amp; Automation</div>
-      <h2 class="s-title dark">Three live automations. Built from scratch.</h2>
-      <p class="s-sub dark">Using Make.com, Google Apps Script, and Claude API to eliminate manual work from real PM workflows. All three are live and running.</p>
+      <h2 class="s-title dark">Live automations. Built from scratch.</h2>
+      <p class="s-sub dark">Using Make.com, Google Apps Script, Claude API and Vercel to cut manual work from real PM workflows and everyday life. Every one of them is live and running.</p>
     </div>
     <div class="auto-grid">
       <div class="auto-card fade-up">
@@ -677,6 +677,18 @@
           <div class="amd-row"><span>Impact</span><span>Zero manual effort</span></div>
         </div>
         <a href="/ai-learning#automation-1" class="card-read-link">Read full write-up →</a>
+      </div>
+      <div class="auto-card fade-up">
+        <div class="live-tag"><div class="live-tag-dot"></div>Live &amp; Active</div>
+        <h3>Daily Shayari Email</h3>
+        <p>One shayari from Ghalib, Mir, Kabir and other classical poets lands in my inbox every evening, in Devanagari and Roman script with its meaning. Runs on its own from a curated library.</p>
+        <div class="auto-tools"><span class="auto-tool">Vercel Cron</span><span class="auto-tool">Resend</span><span class="auto-tool">GitHub</span><span class="auto-tool">HTML Email</span></div>
+        <div class="auto-meta">
+          <div class="amd-row"><span>Trigger</span><span>Daily, around 5 PM IST</span></div>
+          <div class="amd-row"><span>Output</span><span>Formatted HTML email</span></div>
+          <div class="amd-row"><span>Impact</span><span>A daily habit with zero effort</span></div>
+        </div>
+        <a href="/ai-learning#automation-5" class="card-read-link">Read full write-up →</a>
       </div>
       <div class="auto-card fade-up">
         <div class="live-tag"><div class="live-tag-dot"></div>Live &amp; Active</div>
